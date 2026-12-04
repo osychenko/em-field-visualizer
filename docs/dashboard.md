@@ -1,6 +1,6 @@
 # Unified dashboard (Phase 5)
 
-The dashboard offers six independent experiments and a common browser interface.
+The dashboard offers eight independent experiments and a common browser interface.
 It reuses the existing Plotly figure builders; each scene remains physically
 independent. Existing standalone HTML-generation commands still work.
 
@@ -23,6 +23,8 @@ relative field and click Apply parameters. Existing Plotly play/pause and time
 controls remain inside the viewport. The camera resets on scene change or apply.
 The Compton, photoelectric and two-photon pair production sliders remain inside
 their respective plots. See [photon–matter interactions](photon_matter.md).
+The dipole scene has a viewing-section slider and the polarization scene has
+playback and phase controls. See [radiation and polarization](radiation.md).
 
 The scene documents load local Plotly JavaScript from the same server (no CDN).
 An eight-entry in-memory cache stores generated standalone visualizations. No
