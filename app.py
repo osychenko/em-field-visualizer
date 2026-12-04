@@ -14,6 +14,7 @@ import compton_visualization as compton
 import electron_visualization as electron
 import photon_matter_visualization as matter
 import radiation_visualization as radiation
+import magnetosphere_visualization as magnetosphere
 
 EXPERIMENTS = {
     "earth": ("Earth and magnetic dipole",
@@ -30,6 +31,10 @@ EXPERIMENTS = {
                 "Rotate a viewing section of a fixed normalized angular power pattern."),
     "polarization": ("Electromagnetic polarization",
                      "Independent normalized plane wave: compare the electric and magnetic field orientations."),
+    "belts": ("Natural radiation belts",
+              "Explore fixed schematic inner and outer belt geometry; not measured boundaries."),
+    "mirror": ("Magnetic mirroring",
+               "Step through an independent laboratory storyboard of a guiding centre reversing in a stronger field."),
     "electron": ("Electron dynamics",
                  "An independent normalized classroom particle in a uniform magnetic field. Change pitch and field, then apply."),
 }
@@ -71,6 +76,10 @@ def build_scene(scene, pitch=45, field=1):
         fig = radiation.build_dipole()
     elif scene == "polarization":
         fig = radiation.build_polarization()
+    elif scene == "belts":
+        fig = magnetosphere.build_belts()
+    elif scene == "mirror":
+        fig = magnetosphere.build_mirror()
     elif scene == "electron":
         a, b = electron_parameters(pitch, field)
         fig = electron.build(a, b)
@@ -122,7 +131,7 @@ def create_app():
         html.Header([
             html.Div("INTERACTIVE PHYSICS LAB", className="eyebrow"),
             html.H1("EM Field Visualizer"),
-            html.P("Eight independent experiments in electromagnetism and particle physics.")
+            html.P("Ten independent experiments in electromagnetism and particle physics.")
         ]),
         html.Div([
             html.Aside([
