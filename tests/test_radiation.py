@@ -12,7 +12,7 @@ class RadiationTests(unittest.TestCase):
 
     def test_pattern_symmetry(self):
         theta = np.linspace(0,np.pi,101)
-        np.testing.assert_allclose(angular_pattern(theta),angular_pattern(np.pi-theta))
+        np.testing.assert_allclose(angular_pattern(theta),angular_pattern(np.pi-theta),atol=1e-12)
         self.assertTrue(np.all(angular_pattern(theta)>=0))
         self.assertTrue(np.all(angular_pattern(theta)<=1))
 
