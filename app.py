@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Unified dashboard of independent educational physics experiments."""
+import argparse
+from functools import lru_cache
+from urllib.parse import urlencode
+
+from dash import Dash, Input, Output, State, dcc, html
+from flask import Response, abort, request
+import plotly.io as pio
+
+import geomagnetic_visualization as geomagnetic
+import photon_visualization as photon
+import compton_visualization as compton
+import electron_visualization as electron
+
+EXPERIMENTS = {
+    "earth": ("Earth and magnetic dipole",
+              "Explore ideal dipole geometry and a schematic atmosphere. Toggle layers using the legend."),
+    "photon": ("Photon propagation",
+               "A normalized laboratory visible-light pulse in vacuum. Play the animation or scrub its time slider."),
+    "compton": ("Compton scattering",
+                "One laboratory X-ray photon and a free electron initially at rest. Explore the angle and energy transfer."),
+    "electron": ("Electron dynamics",
+                 "An independent normalized classroom particle in a uniform magnetic field. Change pitch and field, then apply."),
+}
+DEFAULT_SCENE = "earth"
+
+
+def electron_parameters(pitch, field):
+    """Validate and quantize the classroom controls to bound cache keys."""
+    import math
+    a, b = float(pitch), float(field)
+    if not math.isfinite(a) or not math.isfinite(b) or not 0 <= a <= 90 or not 0.5 <= b <= 3:
+        raise ValueError("Invalid pitch or relative field")
+    return round(a, 2), round(b, 2)
+
+
+def scene_url(scene, pitch=45, field=1):
+    if scene not in EXPERIMENTS:
+        raise ValueError("Unknown experiment")
+    path = "/experiments/" + scene
+    if scene == "electron":
+        a, b = electron_parameters(pitch, field)
+        path += "?" + urlencode({"pitch": a, "field": b})
+    return path
+
+
+def build_scene(scene, pitch=45, field=1):
+    """Dispatch independent models; no inter-experiment state or transport."""
+    if scene == "earth":
+        fig = geomagnetic.build_figure()
+    elif scene == "photon":
+        fig = photon.build_figure()
+    elif scene == "compton":
+        fig = compton.build()
+    elif scene == "electron":
+        a, b = electron_parameters(pitch, field)
+        fig = electron.build(a, b)
+    else:
+        raise ValueError("Unknown experiment")
+    fig.update_layout(autosize=True, height=None, width=None)
+    return fig
+
+
+@lru_cache(maxsize=8)
+def render_scene(scene, pitch=45, field=1):
+    """Cache only the selected standalone scene, not coupled simulations."""
+    fig = build_scene(scene, pitch, field)
+    # Keep native Plotly frame registration and controls in a separate document.
+    # A local shared JS endpoint avoids embedding the library in every response.
+    document = pio.to_html(fig, include_plotlyjs="/plotly-local.js",
+                           full_html=True, auto_play=False,
+                           default_width="100%", default_height="100%",
+                           config={"responsive": True, "displaylogo": False,
+                                   "scrollZoom": True})
+    return document.replace("<head>", "<head><style>html,body{height:100%;margin:0;background:#111b2b}body>div{height:100%}</style>", 1)
+
+
+def create_app():
+    app = Dash(__name__, title="EM Field Visualizer", update_title=None)
+    server = app.server
+
+    @server.get("/plotly-local.js")
+    def plotly_js():
+        from plotly.offline import get_plotlyjs
+        return Response(get_plotlyjs(), mimetype="application/javascript",
+                        headers={"Cache-Control": "public, max-age=3600"})
+
+    @server.get("/experiments/<scene>")
+    def experiment(scene):
+        if scene not in EXPERIMENTS:
+            abort(404)
+        try:
+            if scene == "electron":
+                a, b = electron_parameters(request.args.get("pitch", 45),
+                                           request.args.get("field", 1))
+            else:
+                a, b = 45, 1
+        except (ValueError, TypeError):
+            abort(400, description="Invalid classroom parameters")
+        return Response(render_scene(scene, a, b), mimetype="text/html")
+
+    app.layout = html.Main([
+        html.Header([
+            html.Div("INTERACTIVE PHYSICS LAB", className="eyebrow"),
+            html.H1("EM Field Visualizer"),
+            html.P("Four independent experiments in electromagnetism and particle physics.")
+        ]),
+        html.Div([
+            html.Aside([
+                html.H2("Experiments"),
+                dcc.RadioItems(id="experiment", options=[
+                    {"label": label, "value": key}
+                    for key, (label, _) in EXPERIMENTS.items()],
+                    value=DEFAULT_SCENE, className="experiment-options"),
+                html.Hr(),
+                html.Div(id="electron-controls", style={"display": "none"}, children=[
+                    html.H3("Classroom parameters"),
+                    html.Label("Initial pitch angle (degrees)"),
+                    dcc.Slider(id="pitch", min=0, max=90, step=5, value=45,
+                               marks={0:"0",45:"45",90:"90"}),
+                    html.Label("Relative magnetic field"),
+                    dcc.Slider(id="field", min=.5, max=3, step=.1, value=1,
+                               marks={.5:".5",1:"1",2:"2",3:"3"}),
+                    html.Button("Apply parameters", id="apply", n_clicks=0),
+                    html.P("Applying restarts this experiment.", className="hint")
+                ]),
+                html.P("Scenes are independent and use schematic or normalized geometry where indicated.",
+                       className="hint"),
+                html.P("No atmospheric radiation transport, nuclear source model or effects prediction.",
+                       className="hint")
+            ], className="sidebar"),
+            html.Section([
+                html.H2(id="scene-title", children=EXPERIMENTS[DEFAULT_SCENE][0]),
+                html.P(id="scene-description", children=EXPERIMENTS[DEFAULT_SCENE][1]),
+                html.Iframe(id="viewport", src=scene_url(DEFAULT_SCENE),
+                            title="Interactive experiment", className="viewport")
+            ], className="stage")
+        ], className="workspace")
+    ])
+
+    @app.callback(Output("viewport", "src"), Output("scene-title", "children"),
+                  Output("scene-description", "children"),
+                  Output("electron-controls", "style"),
+                  Input("experiment", "value"), Input("apply", "n_clicks"),
+                  State("pitch", "value"), State("field", "value"))
+    def select_experiment(scene, clicks, pitch, field):
+        label, description = EXPERIMENTS[scene]
+        return (scene_url(scene, pitch, field), label, description,
+                {"display": "block" if scene == "electron" else "none"})
+
+    return app
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8050)
+    args = parser.parse_args()
+    create_app().run(host="127.0.0.1", port=args.port, debug=False)

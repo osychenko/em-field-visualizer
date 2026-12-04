@@ -1,0 +1,42 @@
+# Unified dashboard (Phase 5)
+
+The dashboard offers four independent experiments and a common browser interface.
+It reuses the existing Plotly figure builders; each scene remains physically
+independent. Existing standalone HTML-generation commands still work.
+
+## Remote VS Code
+
+From the repository root:
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py --port 8050
+```
+
+Forward port 8050 in VS Code and open http://localhost:8050. The development
+server binds to loopback, not a public interface. If the port is occupied, choose
+another port and forward that one. Stop with Ctrl+C.
+
+Select an experiment in the sidebar. For electron dynamics, adjust pitch and
+relative field and click Apply parameters. Existing Plotly play/pause and time
+controls remain inside the viewport. The camera resets on scene change or apply.
+The Compton slider remains inside its own plot.
+
+The scene documents load local Plotly JavaScript from the same server (no CDN).
+An eight-entry in-memory cache stores generated standalone visualizations. No
+database, stored simulation grid, or GPU is required on the server. Browser
+rendering uses WebGL for 3D scenes.
+
+## Validation
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Tests cover routing, parameter validation, figure builders, native frame
+serialization and the Dash callback. Manually check camera rotation, animation,
+Compton slider and electron parameter updates in your browser.
+
+The atmosphere remains schematic; the application does not couple experiments
+or predict weapon effects.
