@@ -13,6 +13,7 @@ import photon_visualization as photon
 import compton_visualization as compton
 import electron_visualization as electron
 import photon_matter_visualization as matter
+import radiation_visualization as radiation
 
 EXPERIMENTS = {
     "earth": ("Earth and magnetic dipole",
@@ -25,6 +26,10 @@ EXPERIMENTS = {
                       "Idealized metal photoemission: compare photon energy with a fixed work function."),
     "pair": ("Two-photon pair production",
               "Explore conditional energy accounting for two equal opposing photons, independently of other experiments."),
+    "dipole": ("Classical dipole radiation",
+                "Rotate a viewing section of a fixed normalized angular power pattern."),
+    "polarization": ("Electromagnetic polarization",
+                     "Independent normalized plane wave: compare the electric and magnetic field orientations."),
     "electron": ("Electron dynamics",
                  "An independent normalized classroom particle in a uniform magnetic field. Change pitch and field, then apply."),
 }
@@ -62,6 +67,10 @@ def build_scene(scene, pitch=45, field=1):
         fig = matter.build_photoelectric()
     elif scene == "pair":
         fig = matter.build_pair()
+    elif scene == "dipole":
+        fig = radiation.build_dipole()
+    elif scene == "polarization":
+        fig = radiation.build_polarization()
     elif scene == "electron":
         a, b = electron_parameters(pitch, field)
         fig = electron.build(a, b)
@@ -113,7 +122,7 @@ def create_app():
         html.Header([
             html.Div("INTERACTIVE PHYSICS LAB", className="eyebrow"),
             html.H1("EM Field Visualizer"),
-            html.P("Six independent experiments in electromagnetism and particle physics.")
+            html.P("Eight independent experiments in electromagnetism and particle physics.")
         ]),
         html.Div([
             html.Aside([
