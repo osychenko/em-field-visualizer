@@ -1,6 +1,6 @@
 # Unified dashboard (Phase 5)
 
-The dashboard offers four independent experiments and a common browser interface.
+The dashboard offers six independent experiments and a common browser interface.
 It reuses the existing Plotly figure builders; each scene remains physically
 independent. Existing standalone HTML-generation commands still work.
 
@@ -21,7 +21,8 @@ another port and forward that one. Stop with Ctrl+C.
 Select an experiment in the sidebar. For electron dynamics, adjust pitch and
 relative field and click Apply parameters. Existing Plotly play/pause and time
 controls remain inside the viewport. The camera resets on scene change or apply.
-The Compton slider remains inside its own plot.
+The Compton, photoelectric and two-photon pair production sliders remain inside
+their respective plots. See [photon–matter interactions](photon_matter.md).
 
 The scene documents load local Plotly JavaScript from the same server (no CDN).
 An eight-entry in-memory cache stores generated standalone visualizations. No
