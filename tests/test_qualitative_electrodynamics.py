@@ -1,6 +1,7 @@
 import unittest
 from qualitative_electrodynamics import story, build
 from app import create_app
+from circuit_visualization import CLOSED_FRAMES, carrier_positions
 
 
 class QualitativeElectrodynamicsTests(unittest.TestCase):
@@ -21,11 +22,18 @@ class QualitativeElectrodynamicsTests(unittest.TestCase):
 
     def test_circuit_switch(self):
         fig=build("conductivity")
-        self.assertIn(None,list(fig.frames[0].data[1].x))
-        self.assertNotIn(None,list(fig.frames[1].data[1].x))
+        self.assertEqual(list(fig.frames[0].data[0].y),[0,.35])
+        self.assertEqual(list(fig.frames[1].data[0].y),[0,0])
+        self.assertEqual(len(fig.frames[0].data[3].x),0)
+        self.assertEqual(fig.frames[1].data[3].marker.symbol,"triangle-right")
+        self.assertEqual(fig.frames[1].data[4].marker.symbol,"triangle-left")
+        self.assertNotEqual(carrier_positions(1),carrier_positions(2))
+        self.assertEqual(len(carrier_positions(0)),len(carrier_positions(1)))
+        self.assertEqual(len(fig.frames),CLOSED_FRAMES+1)
+        self.assertEqual(len(fig.layout.updatemenus[0].buttons),3)
 
     def test_frames_and_slider(self):
-        for kind in ("ionization","separation","conductivity"):
+        for kind in ("ionization","separation"):
             with self.subTest(kind=kind):
                 fig=build(kind)
                 self.assertEqual(len(fig.frames),len(story(kind)))
