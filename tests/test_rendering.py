@@ -19,7 +19,7 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual([o["value"] for o in experiment_options()],keys)
 
     def test_globe_assets(self):
-        for path in ("globe.js","globe.css","environment.js"):
+        for path in ("globe.js","globe.css","environment.js","lab-player.js","lab-player.css","lab-scenes.js","player-clock.js"):
             with self.client.get("/globe-static/"+path) as result:
                 self.assertEqual(result.status_code,200)
         self.assertEqual(self.client.get("/globe-vendor/package.json").status_code,404)
@@ -30,6 +30,7 @@ class RenderingTests(unittest.TestCase):
             response=self.client.get("/globe")
             self.assertEqual(response.status_code,503)
             self.assertIn(b"npm install",response.data)
+            self.assertEqual(self.client.get("/lab-player").status_code,503)
 
     def test_globe_installed_routes(self):
         with TemporaryDirectory() as root, patch("globe_web.VENDOR",Path(root)):
@@ -42,13 +43,18 @@ class RenderingTests(unittest.TestCase):
                 self.assertIn(b"canvas-host",result.data)
                 for key in (b"lower-air",b"middle-air",b"upper-air",b"magnetic",b"axis",b"data-camera"):
                     self.assertIn(key,result.data)
+            with self.client.get("/lab-player") as result:
+                self.assertEqual(result.status_code,200)
+                for key in (b"canvas-host",b'id="play"',b'id="phase"',b'id="scene"'):
+                    self.assertIn(key,result.data)
             with self.client.get("/globe-vendor/three/build/three.module.js") as result:
                 self.assertEqual(result.status_code,200)
 
     def test_mode_switch(self):
         key=next(k for k in self.app.callback_map if "globe-workspace.style" in k)
         payload={"output":key,"outputs":[{"id":"lab-workspace","property":"style"},
-                 {"id":"globe-workspace","property":"style"}],
+                 {"id":"globe-workspace","property":"style"},
+                 {"id":"player-workspace","property":"style"}],
                  "inputs":[{"id":"view-mode","property":"value","value":"globe"}],
                  "state":[],"changedPropIds":["view-mode.value"]}
         response=self.client.post("/_dash-update-component",json=payload)
@@ -58,6 +64,12 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual(data["globe-workspace"]["style"],{})
         layout=self.client.get("/_dash-layout").get_json()
         self.assertIn("globe-viewport",str(layout))
+        self.assertIn("player-viewport",str(layout))
+        self.assertEqual(data["player-workspace"]["style"],{"display":"none"})
+        payload["inputs"][0]["value"]="player"
+        data=self.client.post("/_dash-update-component",json=payload).get_json()["response"]
+        self.assertEqual(data["player-workspace"]["style"],{})
+        self.assertEqual(data["globe-workspace"]["style"],{"display":"none"})
 
 
 if __name__=="__main__":
