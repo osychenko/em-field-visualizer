@@ -39,6 +39,9 @@ def _wrap(text):
 
 
 def build(kind):
+    if kind == "conductivity":
+        from circuit_visualization import build_circuit
+        return build_circuit()
     stages=story(kind)
     fig=go.Figure()
     # Fixed backgrounds are visual context only.
