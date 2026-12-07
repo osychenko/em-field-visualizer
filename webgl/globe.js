@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {ATMOSPHERE_LAYERS, buildAtmosphericIllustration, buildMagneticIllustration, buildAxis, cameraPosition} from './environment.js';
 
 const host = document.querySelector('#canvas-host');
 const status = document.querySelector('#status');
@@ -13,7 +14,7 @@ async function init() {
   const camera = new THREE.PerspectiveCamera(42,1,.05,30);
   camera.position.set(2.2,1.15,2.1);
   const controls = new OrbitControls(camera,renderer.domElement);
-  controls.enablePan = false; controls.minDistance=1.35; controls.maxDistance=8;
+  controls.enablePan = false; controls.minDistance=1.35; controls.maxDistance=10;
   controls.saveState();
   const response = await fetch('/globe-vendor/world-atlas/countries-110m.json');
   if (!response.ok) throw new Error('Geographical data unavailable');
@@ -43,6 +44,25 @@ async function init() {
   const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.025,64,48),
       new THREE.MeshBasicMaterial({color:'#62b5f2',transparent:true,opacity:.09,depthWrite:false,side:THREE.BackSide}));
   scene.add(atmosphere);
+  const shells=buildAtmosphericIllustration();
+  const magnetic=buildMagneticIllustration();
+  const axis=buildAxis();
+  scene.add(shells,magnetic,axis);
+  function syncLayers(){
+    for(const layer of ATMOSPHERE_LAYERS)
+      shells.getObjectByName(layer.id).visible=byId(layer.id).checked;
+    magnetic.visible=byId('magnetic').checked;
+    axis.visible=byId('axis').checked;
+    render();
+  }
+  for(const id of [...ATMOSPHERE_LAYERS.map(l=>l.id),'magnetic','axis'])
+    byId(id).addEventListener('change',syncLayers);
+  for(const button of document.querySelectorAll('[data-camera]'))
+    button.addEventListener('click',()=>{
+      camera.position.copy(cameraPosition(button.dataset.camera));
+      controls.target.set(0,0,0);controls.update();render();
+    });
+  syncLayers();
   function render(){if(host.clientWidth>0 && host.clientHeight>0)renderer.render(scene,camera);}
   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();}
   const observer=new ResizeObserver(resize);observer.observe(host);
@@ -51,6 +71,7 @@ async function init() {
   byId('atmosphere').addEventListener('change',()=>{atmosphere.visible=byId('atmosphere').checked;render();});
   byId('reset').addEventListener('click',()=>{controls.reset();render();});
   paint();resize();status.hidden=true;
+  host.dataset.ready='true';
   window.addEventListener('pagehide',()=>{observer.disconnect();controls.dispose();renderer.dispose();},{once:true});
 }
 init().catch(error=>{status.textContent='Globe unavailable: '+error.message+' — use the Plotly Earth experiment as a fallback.';});
