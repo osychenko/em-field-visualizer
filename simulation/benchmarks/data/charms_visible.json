@@ -1,0 +1,59 @@
+{
+  "dataset_id": "nasa_charms_fused_silica_visible_table4",
+  "source": {
+    "authors": [
+      "B.J. Frey",
+      "D.B. Leviton"
+    ],
+    "title": "CHARMS: The Cryogenic, High-Accuracy Refraction Measuring System",
+    "url": "https://ntrs.nasa.gov/citations/20040171401",
+    "pdf": "https://ntrs.nasa.gov/api/citations/20040171401/downloads/20040171401.pdf",
+    "location": "Table 4, printed page 9; uncertainty discussion in Table 3 and section 5.1",
+    "reference_model": "I.H. Malitson, Interspecimen Comparison of the Refractive Index of Fused Silica, JOSA 55 (1965), as tabulated by Frey and Leviton"
+  },
+  "conditions": {
+    "material": "fused silica",
+    "measurement_temperature_c": 25,
+    "corrected_temperature_c": 20,
+    "quantity": "refractive index in air (Figure 7 label)",
+    "wavelength_unit": "nm",
+    "index_unit": "1"
+  },
+  "uncertainty": {
+    "measurement_accuracy_upper_estimate": 0.00001,
+    "interspecimen_variability": 0.00002,
+    "meaning": "Published accuracy capability and specimen variability, not per-point standard deviations; covariance unknown."
+  },
+  "rows": [
+    {
+      "wavelength_nm": 640.1,
+      "measured_index": 1.45682,
+      "published_reference_index": 1.456809
+    },
+    {
+      "wavelength_nm": 632.8,
+      "measured_index": 1.457008,
+      "published_reference_index": 1.457018
+    },
+    {
+      "wavelength_nm": 611.9,
+      "measured_index": 1.457649,
+      "published_reference_index": 1.457651
+    },
+    {
+      "wavelength_nm": 604.6,
+      "measured_index": 1.457889,
+      "published_reference_index": 1.457886
+    },
+    {
+      "wavelength_nm": 594.1,
+      "measured_index": 1.458229,
+      "published_reference_index": 1.458237
+    },
+    {
+      "wavelength_nm": 543.5,
+      "measured_index": 1.460199,
+      "published_reference_index": 1.46019
+    }
+  ]
+}

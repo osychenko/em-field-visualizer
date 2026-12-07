@@ -7,6 +7,7 @@ from simulation.experiment import run_detector
 from simulation.results import write_json
 from simulation.benchmarks.detector import write_html
 from simulation.benchmarks.optics import run_optics, write_optics_html
+from simulation.benchmarks.optical_reference import run_reference, write_reference_html
 
 
 def main():
@@ -23,11 +24,16 @@ def main():
     optics = sub.add_parser("optics", help="fixed visible-light references")
     optics.add_argument("--output", type=Path, default=Path("results/optics-reference.json"))
     optics.add_argument("--html", type=Path)
+    reference = sub.add_parser("optical-reference", help="published visible refractometry comparison")
+    reference.add_argument("--output", type=Path, default=Path("results/optical-reference.json"))
+    reference.add_argument("--html", type=Path)
     args = parser.parse_args()
     if args.html and args.html.resolve() == args.output.resolve():
         parser.error("--html and --output must be different files")
     try:
-        if args.experiment == "optics":
+        if args.experiment == "optical-reference":
+            report = run_reference()
+        elif args.experiment == "optics":
             report = run_optics()
         else:
             config = DetectorConfig(args.trials, args.seed, args.workers)
@@ -37,8 +43,11 @@ def main():
     write_json(args.output, report)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
-        exporter = write_optics_html if args.experiment == "optics" else write_html
-        exporter(report["result"], args.html)
+        if args.experiment == "optical-reference":
+            write_reference_html(report, args.html)
+        else:
+            exporter = write_optics_html if args.experiment == "optics" else write_html
+            exporter(report["result"], args.html)
     print(f"{'PASS' if report['validation']['passed'] else 'FAIL'}: {args.output}")
     return 0 if report["validation"]["passed"] else 1
 
