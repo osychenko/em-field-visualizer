@@ -1,6 +1,7 @@
 # Phase 10 — Rendering and navigation
 
-The Dash shell now offers two modes. Physics laboratory preserves the thirteen
+The Dash shell originally offered two modes. Phase 12 adds the optional
+[animated laboratory](animated_laboratory.md) as a third mode. Physics laboratory preserves the thirteen
 independent Plotly experiments, grouped by topic. Global environment opens a
 separate Three.js globe that stays mounted when switching between modes.
 

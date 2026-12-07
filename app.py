@@ -162,7 +162,8 @@ def create_app():
             html.P("Independent experiments in electromagnetism and particle physics."),
             dcc.RadioItems(id="view-mode", value="lab", options=[
                 {"label": "Physics laboratory", "value": "lab"},
-                {"label": "Global environment · 3D", "value": "globe"}
+                {"label": "Global environment · 3D", "value": "globe"},
+                {"label": "Animated laboratory · 3D", "value": "player"}
             ], className="mode-options")
         ]),
         html.Div([
@@ -199,7 +200,13 @@ def create_app():
             html.P("Geographical Earth with independently selectable map and schematic environmental layers."),
             html.Iframe(id="globe-viewport", src="/globe", title="Interactive geographical Earth",
                         className="viewport")
-        ], id="globe-workspace", className="stage", style={"display": "none"})
+        ], id="globe-workspace", className="stage", style={"display": "none"}),
+        html.Section([
+            html.H2("Animated laboratory"),
+            html.P("Independent classroom scenes with shared playback and camera controls."),
+            html.Iframe(id="player-viewport", src="/lab-player", title="Animated physics laboratory",
+                        className="viewport")
+        ], id="player-workspace", className="stage", style={"display": "none"})
     ])
 
     @app.callback(Output("viewport", "src"), Output("scene-title", "children"),
@@ -213,10 +220,10 @@ def create_app():
                 {"display": "block" if scene == "electron" else "none"})
 
     @app.callback(Output("lab-workspace", "style"), Output("globe-workspace", "style"),
-                  Input("view-mode", "value"))
+                  Output("player-workspace", "style"), Input("view-mode", "value"))
     def switch_mode(mode):
-        return ({"display": "none"} if mode == "globe" else {},
-                {} if mode == "globe" else {"display": "none"})
+        return tuple({} if mode == key else {"display": "none"}
+                     for key in ("lab", "globe", "player"))
 
     return app
 
