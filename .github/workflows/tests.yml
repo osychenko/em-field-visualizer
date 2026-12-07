@@ -19,3 +19,27 @@ jobs:
       - run: python photon_visualization.py --self-test
       - run: python compton_visualization.py --self-test
       - run: python electron_visualization.py --output /tmp/electron_visualization.html
+  globe-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Run real browser smoke test
+        run: |
+          python app.py --port 8050 >/tmp/em-field-app.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8050/globe >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8050/globe >/dev/null
+          python tools/browser_smoke.py || { cat /tmp/em-field-app.log; exit 1; }
