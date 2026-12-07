@@ -230,3 +230,6 @@ geomagnetic_visualization.html
 photon_visualization.html
 compton_visualization.html
 electron_visualization.html
+
+# Optional local globe dependencies
+node_modules/

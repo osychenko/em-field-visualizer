@@ -12,7 +12,12 @@ python app.py --port 8050
 
 Open http://localhost:8050 (forward port 8050 in VS Code Remote SSH if needed).
 
-Choose between Earth and the ideal magnetic dipole, a laboratory light pulse,
+For the optional Three.js geographical globe, install Node.js and run
+`npm install` in the repository root. See [rendering and navigation](docs/rendering.md)
+for setup, local assets, geography attribution and browser tests.
+
+Choose Physics laboratory or Global environment in the dashboard. The laboratory
+includes Earth and the ideal magnetic dipole, a laboratory light pulse,
 single-photon Compton scattering, photoelectric emission, two-photon pair production,
 normalized electron motion, classical dipole radiation, electromagnetic
 polarization, schematic natural radiation belts, magnetic mirroring, gas ionization,

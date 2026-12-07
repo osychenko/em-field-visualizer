@@ -16,6 +16,7 @@ import photon_matter_visualization as matter
 import radiation_visualization as radiation
 import magnetosphere_visualization as magnetosphere
 import qualitative_electrodynamics as qualitative
+from globe_web import register_globe
 
 EXPERIMENTS = {
     "earth": ("Earth and magnetic dipole",
@@ -46,6 +47,23 @@ EXPERIMENTS = {
                  "An independent normalized classroom particle in a uniform magnetic field. Change pitch and field, then apply."),
 }
 DEFAULT_SCENE = "earth"
+GROUPS = {
+    "Global environment": ("earth", "belts"),
+    "Photon and matter": ("photon", "compton", "photoelectric", "pair", "ionization"),
+    "Fields and charged particles": ("electron", "mirror", "dipole", "polarization"),
+    "Classroom electricity": ("separation", "conductivity"),
+}
+
+
+def experiment_options():
+    return [
+        {"value": key, "label": html.Span([
+            html.Span(group, className="category-heading") if index == 0 else None,
+            html.Span(EXPERIMENTS[key][0])
+        ])}
+        for group, keys in GROUPS.items()
+        for index, key in enumerate(keys)
+    ]
 
 
 def electron_parameters(pitch, field):
@@ -115,6 +133,7 @@ def render_scene(scene, pitch=45, field=1):
 def create_app():
     app = Dash(__name__, title="EM Field Visualizer", update_title=None)
     server = app.server
+    register_globe(server)
 
     @server.get("/plotly-local.js")
     def plotly_js():
@@ -140,14 +159,16 @@ def create_app():
         html.Header([
             html.Div("INTERACTIVE PHYSICS LAB", className="eyebrow"),
             html.H1("EM Field Visualizer"),
-            html.P("Thirteen independent experiments in electromagnetism and particle physics.")
+            html.P("Independent experiments in electromagnetism and particle physics."),
+            dcc.RadioItems(id="view-mode", value="lab", options=[
+                {"label": "Physics laboratory", "value": "lab"},
+                {"label": "Global environment · 3D", "value": "globe"}
+            ], className="mode-options")
         ]),
         html.Div([
             html.Aside([
                 html.H2("Experiments"),
-                dcc.RadioItems(id="experiment", options=[
-                    {"label": label, "value": key}
-                    for key, (label, _) in EXPERIMENTS.items()],
+                dcc.RadioItems(id="experiment", options=experiment_options(),
                     value=DEFAULT_SCENE, className="experiment-options"),
                 html.Hr(),
                 html.Div(id="electron-controls", style={"display": "none"}, children=[
@@ -172,7 +193,13 @@ def create_app():
                 html.Iframe(id="viewport", src=scene_url(DEFAULT_SCENE),
                             title="Interactive experiment", className="viewport")
             ], className="stage")
-        ], className="workspace")
+        ], id="lab-workspace", className="workspace"),
+        html.Section([
+            html.H2("Global environment"),
+            html.P("Geographical Earth with selectable map layers; no event or effects model."),
+            html.Iframe(id="globe-viewport", src="/globe", title="Interactive geographical Earth",
+                        className="viewport")
+        ], id="globe-workspace", className="stage", style={"display": "none"})
     ])
 
     @app.callback(Output("viewport", "src"), Output("scene-title", "children"),
@@ -184,6 +211,12 @@ def create_app():
         label, description = EXPERIMENTS[scene]
         return (scene_url(scene, pitch, field), label, description,
                 {"display": "block" if scene == "electron" else "none"})
+
+    @app.callback(Output("lab-workspace", "style"), Output("globe-workspace", "style"),
+                  Input("view-mode", "value"))
+    def switch_mode(mode):
+        return ({"display": "none"} if mode == "globe" else {},
+                {} if mode == "globe" else {"display": "none"})
 
     return app
 

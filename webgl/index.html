@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global environment</title><link rel="stylesheet" href="/globe-static/globe.css">
+<script type="importmap">{"imports":{"three":"/globe-vendor/three/build/three.module.js","three/addons/":"/globe-vendor/three/examples/jsm/"}}</script>
+<script src="/globe-vendor/d3/dist/d3.min.js"></script>
+<script src="/globe-vendor/topojson-client/dist/topojson-client.min.js"></script>
+</head><body>
+<main><div id="canvas-host" aria-label="Interactive geographical Earth"></div>
+<section class="toolbar" aria-label="Globe layers">
+<label><input id="land" type="checkbox" checked> Land</label>
+<label><input id="borders" type="checkbox"> Borders</label>
+<label><input id="grid" type="checkbox" checked> Graticule</label>
+<label><input id="atmosphere" type="checkbox" checked> Atmosphere (schematic)</label>
+<button id="reset" type="button">Reset camera</button>
+</section>
+<div class="caption">Natural Earth 1:110m geography · idealized globe · drag to rotate, scroll to zoom</div>
+<p id="status" role="status">Loading globe. If this persists, check WebGL or use the Plotly Earth experiment.</p>
+<noscript>JavaScript is required for this globe.</noscript>
+</main><script type="module" src="/globe-static/globe.js"></script></body></html>
