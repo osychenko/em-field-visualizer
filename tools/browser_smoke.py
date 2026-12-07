@@ -49,6 +49,10 @@ def main():
         page.get_by_text("Animated laboratory · 3D",exact=True).click()
         expect(player.locator("#scene")).to_have_value("wave")
         expect(player.locator("#phase-value")).to_have_text("50%")
+        page.get_by_text("Scientific experiments",exact=True).first.click()
+        page.locator("#science-workspace").wait_for(state="visible")
+        page.get_by_text("Animated laboratory · 3D",exact=True).click()
+        expect(player.locator("#phase-value")).to_have_text("50%")
         browser.close()
         print("PASS: real WebGL globe and laboratory, playback, scenes and persistent mode state")
 
