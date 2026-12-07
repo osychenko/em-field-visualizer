@@ -11,9 +11,24 @@
 <label><input id="borders" type="checkbox"> Borders</label>
 <label><input id="grid" type="checkbox" checked> Graticule</label>
 <label><input id="atmosphere" type="checkbox" checked> Atmosphere (schematic)</label>
+</section>
+<section class="toolbar environment" aria-label="Illustrative environmental layers">
+<span class="toolbar-heading">Environment (schematic)</span>
+<label><input id="lower-air" type="checkbox"> <span class="swatch lower"></span>Lower air</label>
+<label><input id="middle-air" type="checkbox"> <span class="swatch middle"></span>Middle air</label>
+<label><input id="upper-air" type="checkbox"> <span class="swatch upper"></span>Upper air</label>
+<label><input id="magnetic" type="checkbox"> <span class="swatch magnetic"></span>Dipole-like lines</label>
+<label><input id="axis" type="checkbox"> Aligned axis</label>
+</section>
+<section class="toolbar views" aria-label="Camera presets">
+<span class="toolbar-heading">View</span>
+<button type="button" data-camera="overview">Overview</button>
+<button type="button" data-camera="equator">Equatorial</button>
+<button type="button" data-camera="north">North pole</button>
+<button type="button" data-camera="south">South pole</button>
 <button id="reset" type="button">Reset camera</button>
 </section>
-<div class="caption">Natural Earth 1:110m geography · idealized globe · drag to rotate, scroll to zoom</div>
+<div class="caption">Natural Earth 1:110m geography · environmental overlays are exaggerated illustrations, not measured boundaries, field strengths or altitude scales · drag to rotate, scroll to zoom</div>
 <p id="status" role="status">Loading globe. If this persists, check WebGL or use the Plotly Earth experiment.</p>
 <noscript>JavaScript is required for this globe.</noscript>
 </main><script type="module" src="/globe-static/globe.js"></script></body></html>
