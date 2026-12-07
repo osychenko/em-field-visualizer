@@ -48,3 +48,5 @@ Phase 13 adds an independent [synthetic detector statistics benchmark](docs/dete
 Phase 14 introduces the [independent experiment framework](docs/experiment_framework.md) with structured reports, validation and serial/parallel comparisons.
 
 Phase 14A adds standalone [generic Linux infrastructure diagnostics](docs/infrastructure_benchmark.md).
+
+Phase 15 adds independent [visible-light laboratory references](docs/optics_reference.md) and numerical quadrature convergence checks.
