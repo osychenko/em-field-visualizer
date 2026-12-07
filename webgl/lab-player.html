@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated physics laboratory</title><link rel="stylesheet" href="/globe-static/lab-player.css">
+<script type="importmap">{"imports":{"three":"/globe-vendor/three/build/three.module.js","three/addons/":"/globe-vendor/three/examples/jsm/"}}</script></head>
+<body><main>
+<header><label for="scene">Experiment</label>
+<select id="scene"><option value="circuit">DC classroom circuit</option><option value="wave">Transverse wave illustration</option></select>
+<span id="model-kind">Schematic</span><button id="camera-reset" type="button">Reset camera</button></header>
+<div id="canvas-host" aria-label="Rotatable classroom visualization"></div>
+<section id="explanation" aria-live="polite"></section>
+<section class="controls" aria-label="Playback controls">
+<button id="play" type="button">Play</button><button id="pause" type="button">Pause</button>
+<button id="reset" type="button">Reset</button>
+<label for="speed">Speed</label><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<label for="phase">Display phase</label><input id="phase" type="range" min="0" max="1" step=".001" value="0">
+<output id="phase-value" for="phase">0%</output>
+</section>
+<section class="controls" id="circuit-controls"><label><input id="closed" type="checkbox" checked> Switch closed</label></section>
+<p id="status" role="status">Loading interactive laboratory…</p>
+</main><script type="module" src="/globe-static/lab-player.js"></script></body></html>
