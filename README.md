@@ -46,3 +46,5 @@ a third dashboard mode with shared Three.js playback controls.
 Phase 13 adds an independent [synthetic detector statistics benchmark](docs/detector_statistics.md) with reproducible Monte Carlo sampling and JSON/HTML reports.
 
 Phase 14 introduces the [independent experiment framework](docs/experiment_framework.md) with structured reports, validation and serial/parallel comparisons.
+
+Phase 14A adds standalone [generic Linux infrastructure diagnostics](docs/infrastructure_benchmark.md).
