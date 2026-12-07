@@ -1,6 +1,8 @@
 # Unified dashboard (Phase 5)
 
 The dashboard offers thirteen independent experiments and a common browser interface.
+Phase 10 adds grouped laboratory navigation and an optional persistent Three.js globe.
+See [rendering and navigation](rendering.md) for npm installation and browser tests.
 It reuses the existing Plotly figure builders; each scene remains physically
 independent. Existing standalone HTML-generation commands still work.
 
@@ -27,8 +29,8 @@ The dipole scene has a viewing-section slider and the polarization scene has
 playback and phase controls. See [radiation and polarization](radiation.md).
 The natural belts scene has a viewing reference slider; the separate magnetic
 mirror scene has storyboard playback. See [natural magnetosphere](magnetosphere.md).
-The ionization, charge separation and conductivity scenes offer qualitative stage
-sliders. See [qualitative electrodynamics](qualitative_electrodynamics.md).
+The ionization and charge separation scenes offer qualitative stage sliders;
+the conductivity scene now has switch and illustrative drift playback controls. See [qualitative electrodynamics](qualitative_electrodynamics.md).
 
 The scene documents load local Plotly JavaScript from the same server (no CDN).
 An eight-entry in-memory cache stores generated standalone visualizations. No
