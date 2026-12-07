@@ -62,7 +62,7 @@ export function cameraPosition(preset) {
     case 'north': return new THREE.Vector3(0,3.8,.001);
     case 'south': return new THREE.Vector3(0,-3.8,.001);
     case 'equator': return new THREE.Vector3(0,0,4.2);
-    case 'overview': return new THREE.Vector3(3.2,1.8,4.2);
+    case 'overview': return new THREE.Vector3(4.5,2.7,6.1);
     default: throw new Error('Unknown camera preset');
   }
 }
