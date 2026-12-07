@@ -56,3 +56,5 @@ Phase 16 adds a fixed [published visible-light refractometry comparison](docs/op
 Phase 17 adds [synthetic optical measurement uncertainty](docs/optical_uncertainty.md), Monte Carlo reproducibility and deterministic convergence.
 
 Phase 18 adds a [Scientific experiments dashboard mode](docs/scientific_dashboard.md) for precomputed educational reports.
+
+Phase 19 adds a [fixed numerical optical cavity](docs/optical_cavity.md) with calculated temporal evolution and animated analytical comparison.

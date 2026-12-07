@@ -18,6 +18,7 @@ import magnetosphere_visualization as magnetosphere
 import qualitative_electrodynamics as qualitative
 from globe_web import register_globe
 from simulation.scientific_dashboard import scientific_workspace, register_scientific
+from simulation.benchmarks.optical_cavity import cavity_figure
 
 EXPERIMENTS = {
     "earth": ("Earth and magnetic dipole",
@@ -44,6 +45,8 @@ EXPERIMENTS = {
                    "Qualitative electrostatic polarization of a neutral classroom object."),
     "conductivity": ("Electrical conductivity",
                     "Compare an open and closed classroom circuit."),
+    "optical-cavity": ("Numerical optical cavity",
+                       "A fixed visible-light standing mode with calculated time evolution and exact reference. Play or scrub the time slider."),
     "electron": ("Electron dynamics",
                  "An independent normalized classroom particle in a uniform magnetic field. Change pitch and field, then apply."),
 }
@@ -53,6 +56,7 @@ GROUPS = {
     "Photon and matter": ("photon", "compton", "photoelectric", "pair", "ionization"),
     "Fields and charged particles": ("electron", "mirror", "dipole", "polarization"),
     "Classroom electricity": ("separation", "conductivity"),
+    "Numerical optics": ("optical-cavity",),
 }
 
 
@@ -108,6 +112,8 @@ def build_scene(scene, pitch=45, field=1):
         fig = magnetosphere.build_mirror()
     elif scene in ("ionization", "separation", "conductivity"):
         fig = qualitative.build(scene)
+    elif scene == "optical-cavity":
+        fig = cavity_figure()
     elif scene == "electron":
         a, b = electron_parameters(pitch, field)
         fig = electron.build(a, b)

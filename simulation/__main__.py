@@ -9,6 +9,7 @@ from simulation.benchmarks.detector import write_html
 from simulation.benchmarks.optics import run_optics, write_optics_html
 from simulation.benchmarks.optical_reference import run_reference, write_reference_html
 from simulation.benchmarks.optical_uncertainty import run_uncertainty, write_uncertainty_html
+from simulation.benchmarks.optical_cavity import run_cavity, write_cavity_html
 
 
 def main():
@@ -34,11 +35,16 @@ def main():
     uncertainty.add_argument("--compare", action="store_true")
     uncertainty.add_argument("--output", type=Path, default=Path("results/optical-uncertainty.json"))
     uncertainty.add_argument("--html", type=Path)
+    cavity = sub.add_parser("optical-cavity", help="fixed visible-light standing mode")
+    cavity.add_argument("--output", type=Path, default=Path("results/optical-cavity.json"))
+    cavity.add_argument("--html", type=Path)
     args = parser.parse_args()
     if args.html and args.html.resolve() == args.output.resolve():
         parser.error("--html and --output must be different files")
     try:
-        if args.experiment == "optical-uncertainty":
+        if args.experiment == "optical-cavity":
+            report = run_cavity()
+        elif args.experiment == "optical-uncertainty":
             report = run_uncertainty(seed=args.seed, workers=args.workers, compare=args.compare)
         elif args.experiment == "optical-reference":
             report = run_reference()
@@ -52,7 +58,9 @@ def main():
     write_json(args.output, report)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
-        if args.experiment == "optical-uncertainty":
+        if args.experiment == "optical-cavity":
+            write_cavity_html(report, args.html)
+        elif args.experiment == "optical-uncertainty":
             write_uncertainty_html(report, args.html)
         elif args.experiment == "optical-reference":
             write_reference_html(report, args.html)
