@@ -36,3 +36,6 @@ python -m unittest discover -s tests -v
 ```
 
 The previous standalone visualization scripts remain available.
+
+Phase 11 adds optional environmental illustrations and camera presets to the globe.
+See [global environment](docs/global_environment.md) for controls and tests.

@@ -19,7 +19,7 @@ class RenderingTests(unittest.TestCase):
         self.assertEqual([o["value"] for o in experiment_options()],keys)
 
     def test_globe_assets(self):
-        for path in ("globe.js","globe.css"):
+        for path in ("globe.js","globe.css","environment.js"):
             with self.client.get("/globe-static/"+path) as result:
                 self.assertEqual(result.status_code,200)
         self.assertEqual(self.client.get("/globe-vendor/package.json").status_code,404)
@@ -40,6 +40,8 @@ class RenderingTests(unittest.TestCase):
             with self.client.get("/globe") as result:
                 self.assertEqual(result.status_code,200)
                 self.assertIn(b"canvas-host",result.data)
+                for key in (b"lower-air",b"middle-air",b"upper-air",b"magnetic",b"axis",b"data-camera"):
+                    self.assertIn(key,result.data)
             with self.client.get("/globe-vendor/three/build/three.module.js") as result:
                 self.assertEqual(result.status_code,200)
 

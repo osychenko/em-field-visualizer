@@ -196,7 +196,7 @@ def create_app():
         ], id="lab-workspace", className="workspace"),
         html.Section([
             html.H2("Global environment"),
-            html.P("Geographical Earth with selectable map layers; no event or effects model."),
+            html.P("Geographical Earth with independently selectable map and schematic environmental layers."),
             html.Iframe(id="globe-viewport", src="/globe", title="Interactive geographical Earth",
                         className="viewport")
         ], id="globe-workspace", className="stage", style={"display": "none"})

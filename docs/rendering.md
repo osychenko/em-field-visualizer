@@ -34,6 +34,8 @@ country borders, graticule and a schematic atmospheric shell. This is a
 stylized geographic sphere, not a satellite photographic texture, atmospheric
 model or event prediction. Camera and layer state stay in the mounted iframe
 while switching modes. Plotly remains the engine for scientific charts.
+Phase 11 adds illustrative environment layers and camera presets; see
+[global environment](global_environment.md).
 
 Geography: [Natural Earth](https://www.naturalearthdata.com/) 1:110m data
 distributed by [world-atlas](https://github.com/topojson/world-atlas) (2.0.2).

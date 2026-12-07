@@ -30,7 +30,7 @@ def register_globe(server):
 
     @server.get("/globe-static/<path:filename>")
     def globe_static(filename):
-        if filename not in {"globe.js", "globe.css"}:
+        if filename not in {"globe.js", "globe.css", "environment.js"}:
             abort(404)
         return send_from_directory(WEBGL, filename)
 

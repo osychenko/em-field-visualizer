@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "check": "node --check webgl/globe.js"
+    "check": "node --check webgl/globe.js && node --check webgl/environment.js",
+    "test": "node --test tests/environment.test.js"
   },
   "dependencies": {
     "three": "0.180.0",

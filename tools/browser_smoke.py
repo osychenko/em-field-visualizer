@@ -15,12 +15,18 @@ def main():
         globe.locator("#canvas-host canvas").wait_for(state="visible",timeout=30000)
         globe.locator("#status").wait_for(state="hidden",timeout=30000)
         globe.locator("#borders").check()
+        globe.locator("#lower-air").check()
+        globe.locator("#magnetic").check()
+        globe.locator("#axis").check()
+        for name in ("overview","north","south","equator"):
+            globe.locator(f'[data-camera="{name}"]').click()
         globe.locator("#reset").click()
         page.get_by_text("Physics laboratory",exact=True).click()
         page.locator("#lab-workspace").wait_for(state="visible")
         page.get_by_text("Global environment · 3D",exact=True).click()
         globe.locator("#canvas-host canvas").wait_for(state="visible")
-        assert globe.locator("#borders").is_checked(), "Globe state was lost"
+        for layer in ("borders","lower-air","magnetic","axis"):
+            assert globe.locator("#"+layer).is_checked(), f"{layer} state was lost"
         browser.close()
         print("PASS: real WebGL canvas, layers and persistent mode state")
 
