@@ -1,0 +1,15 @@
+{
+  "name": "em-field-visualizer-globe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "check": "node --check webgl/globe.js"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "d3": "7.9.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}
