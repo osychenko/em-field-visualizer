@@ -25,12 +25,17 @@ def story(kind):
         ]
     if kind == "conductivity":
         return [
-            ("Open circuit", "An open switch interrupts the circuit.",
-             []),
-            ("Closed circuit", "A conducting path allows current when a source is connected.",
+            ("Open circuit", "Mobile carriers remain present, but the open switch interrupts steady current.",
+             [(x,0,"carrier") for x in (-1.5,-.5,.5,1.5)]),
+            ("Closed circuit", "A connected source and closed conducting path permit current.",
              [(x,0,"carrier") for x in (-1.5,-.5,.5,1.5)]),
         ]
     raise ValueError("Unknown classroom illustration")
+
+
+def _wrap(text):
+    from textwrap import wrap
+    return "<br>".join(wrap(text, width=58))
 
 
 def build(kind):
@@ -67,7 +72,7 @@ def build(kind):
         data.append(go.Scatter(x=[0],y=[1.45],mode="text",text=[title],
             textfont=dict(size=21,color="#e2e8f0"),showlegend=False,hoverinfo="skip"))
         data.append(go.Scatter(x=[0],y=[-1.6],mode="text",
-            text=[description.replace(" charges redistribute "," charges<br>redistribute ")],
+            text=[_wrap(description)],
             textfont=dict(size=12,color="#cbd5e1"),showlegend=False,hoverinfo="skip"))
         return data
     fig.add_traces(traces(0))
