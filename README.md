@@ -50,3 +50,5 @@ Phase 14 introduces the [independent experiment framework](docs/experiment_frame
 Phase 14A adds standalone [generic Linux infrastructure diagnostics](docs/infrastructure_benchmark.md).
 
 Phase 15 adds independent [visible-light laboratory references](docs/optics_reference.md) and numerical quadrature convergence checks.
+
+Phase 16 adds a fixed [published visible-light refractometry comparison](docs/optical_reference.md) with provenance and descriptive residual statistics.
