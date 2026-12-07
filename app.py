@@ -17,6 +17,7 @@ import radiation_visualization as radiation
 import magnetosphere_visualization as magnetosphere
 import qualitative_electrodynamics as qualitative
 from globe_web import register_globe
+from simulation.scientific_dashboard import scientific_workspace, register_scientific
 
 EXPERIMENTS = {
     "earth": ("Earth and magnetic dipole",
@@ -163,7 +164,8 @@ def create_app():
             dcc.RadioItems(id="view-mode", value="lab", options=[
                 {"label": "Physics laboratory", "value": "lab"},
                 {"label": "Global environment · 3D", "value": "globe"},
-                {"label": "Animated laboratory · 3D", "value": "player"}
+                {"label": "Animated laboratory · 3D", "value": "player"},
+                {"label": "Scientific experiments", "value": "science"}
             ], className="mode-options")
         ]),
         html.Div([
@@ -206,7 +208,8 @@ def create_app():
             html.P("Independent classroom scenes with shared playback and camera controls."),
             html.Iframe(id="player-viewport", src="/lab-player", title="Animated physics laboratory",
                         className="viewport")
-        ], id="player-workspace", className="stage", style={"display": "none"})
+        ], id="player-workspace", className="stage", style={"display": "none"}),
+        scientific_workspace()
     ])
 
     @app.callback(Output("viewport", "src"), Output("scene-title", "children"),
@@ -220,11 +223,13 @@ def create_app():
                 {"display": "block" if scene == "electron" else "none"})
 
     @app.callback(Output("lab-workspace", "style"), Output("globe-workspace", "style"),
-                  Output("player-workspace", "style"), Input("view-mode", "value"))
+                  Output("player-workspace", "style"), Output("science-workspace", "style"),
+                  Input("view-mode", "value"))
     def switch_mode(mode):
         return tuple({} if mode == key else {"display": "none"}
-                     for key in ("lab", "globe", "player"))
+                     for key in ("lab", "globe", "player", "science"))
 
+    register_scientific(app)
     return app
 
 

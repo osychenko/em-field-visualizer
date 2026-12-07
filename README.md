@@ -54,3 +54,5 @@ Phase 15 adds independent [visible-light laboratory references](docs/optics_refe
 Phase 16 adds a fixed [published visible-light refractometry comparison](docs/optical_reference.md) with provenance and descriptive residual statistics.
 
 Phase 17 adds [synthetic optical measurement uncertainty](docs/optical_uncertainty.md), Monte Carlo reproducibility and deterministic convergence.
+
+Phase 18 adds a [Scientific experiments dashboard mode](docs/scientific_dashboard.md) for precomputed educational reports.
