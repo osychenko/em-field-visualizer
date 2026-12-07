@@ -8,6 +8,7 @@ from simulation.results import write_json
 from simulation.benchmarks.detector import write_html
 from simulation.benchmarks.optics import run_optics, write_optics_html
 from simulation.benchmarks.optical_reference import run_reference, write_reference_html
+from simulation.benchmarks.optical_uncertainty import run_uncertainty, write_uncertainty_html
 
 
 def main():
@@ -27,11 +28,19 @@ def main():
     reference = sub.add_parser("optical-reference", help="published visible refractometry comparison")
     reference.add_argument("--output", type=Path, default=Path("results/optical-reference.json"))
     reference.add_argument("--html", type=Path)
+    uncertainty = sub.add_parser("optical-uncertainty", help="synthetic visible spectrometer uncertainty")
+    uncertainty.add_argument("--seed", type=int, default=2026)
+    uncertainty.add_argument("--workers", type=int, default=1)
+    uncertainty.add_argument("--compare", action="store_true")
+    uncertainty.add_argument("--output", type=Path, default=Path("results/optical-uncertainty.json"))
+    uncertainty.add_argument("--html", type=Path)
     args = parser.parse_args()
     if args.html and args.html.resolve() == args.output.resolve():
         parser.error("--html and --output must be different files")
     try:
-        if args.experiment == "optical-reference":
+        if args.experiment == "optical-uncertainty":
+            report = run_uncertainty(seed=args.seed, workers=args.workers, compare=args.compare)
+        elif args.experiment == "optical-reference":
             report = run_reference()
         elif args.experiment == "optics":
             report = run_optics()
@@ -43,7 +52,9 @@ def main():
     write_json(args.output, report)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
-        if args.experiment == "optical-reference":
+        if args.experiment == "optical-uncertainty":
+            write_uncertainty_html(report, args.html)
+        elif args.experiment == "optical-reference":
             write_reference_html(report, args.html)
         else:
             exporter = write_optics_html if args.experiment == "optics" else write_html
