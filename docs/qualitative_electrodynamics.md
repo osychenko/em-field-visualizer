@@ -20,6 +20,7 @@ are illustrative, not a solution for the electric field or charge density.
 
 A classroom circuit shows an open and closed switch. Mobile carriers remain present
 in both states; closing the conducting path permits current when a source is connected.
+The Phase 10 circuit adds a battery, resistor, directional arrows and illustrative electron drift.
 The diagram does not calculate current, conductivity, transient waveforms or radiation.
 
 ## Usage
@@ -30,8 +31,9 @@ Start the usual dashboard:
 python app.py --port 8050
 ```
 
-Select Gas ionization, Charge separation or Electrical conductivity and use the
-storyboard slider. The steps are conceptual states, not physical time.
+Select Gas ionization or Charge separation and use the storyboard slider. Select
+Electrical conductivity and use Open switch, Close & show drift or Pause.
+The steps and drift animation are conceptual, not physical time.
 
 ```bash
 python -m unittest discover -s tests -p 'test_qualitative_electrodynamics.py' -v
