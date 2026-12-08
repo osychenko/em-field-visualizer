@@ -1,4 +1,4 @@
-# Earth / Radiation / Fields — Phase 22B
+# Earth / Radiation / Fields — Phase 22C
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
@@ -64,8 +64,7 @@ seconds only. Playback advances through the chapters. Restart tour goes
 back to the first chapter. Dragging, zooming, choosing a camera preset or
 resetting the camera disables Follow documentary camera so manual
 inspection remains possible. Enable the toggle to return to the authored
-view at the current position. The tour includes a detached 3D title illustration for two additional
-chapters. Microscopic laboratory scenes are not implemented yet.
+view at the current position. The tour includes the atmospheric diagram and separate 3D textbook laboratory.
 
 The revised atmospheric glow uses additive blending and a soft silhouette
 fade rather than a hard translucent boundary. The slider changes artistic
@@ -73,42 +72,23 @@ brightness only. No bloom post-processing or atmospheric density model
 is required. The exact visual appearance still needs local graphical
 verification in the Compatibility renderer.
 
-## Phase 22A — Radiation documentary introduction
+## Phase 22C — Streamlined documentary and microscopic laboratory
 
-Phase 22A introduced five chapters and a 50-second presentation
-timeline. After the three introductory Earth chapters, it switches to an
-abstract 3D title illustration for an energetic event in space and the
-concept of invisible gamma radiation. Earth is hidden during these two
-chapters. A fixed geometric emblem changes color and rotates slowly; it
-does not represent a source position, physical wavefront, trajectory,
-exposure region or field. No flashes, physical scales, radiation parameters
-or transport are implemented. The artistic chapters are synchronized
-with the same chapter/global timeline and camera controls; seeking back
-restores the Earth scene and its previous layer settings.
+The former energetic-event and invisible-radiation title chapters have
+been removed from the live story. The five chapters now run for 68
+presentation seconds: 12, 10, 10, 24 and 12 seconds respectively.
 
-## Phase 22B revised — Globe to atmospheric cutaway
+The atmosphere chapter retains the globe dissolve and compressed
+curved-to-flat infographic. It no longer embeds a microscopic sketch.
+The next chapter opens a separate rotatable 3D textbook exhibit of
+Compton scattering. Gold and blue fixed arrows identify photons and
+electron recoil; the timeline reveals the symbols in teaching order.
+There are no numerical energies, source coordinates, altitude inputs,
+transport calculations or links between the exhibit and the globe.
+The animation is an authored explanation, not a detonation model.
+The globe is hidden while the laboratory is displayed.
 
-Select **From globe to atmospheric cutaway**. The chapter now lasts 30
-presentation seconds (80 seconds total). It starts with the existing
-3D globe, dissolves into a separate curved educational illustration,
-straightens its bands, and finally cuts to an isolated animated Compton
-sketch. This is a cinematic diagram transition, not the projection of
-a selected geographical or physical shell. The diagram is a 2D overlay
-at native UI resolution; the globe remains rendered in its SubViewport.
-
-The lower three display bands use relative thicknesses from NASA's
-approximate conventional boundaries. Above them the vertical scale is
-compressed, and the exosphere is open-ended. The approximate boundary
-labels describe normal atmospheric structure only. The ionosphere is
-described as an overlapping natural plasma region, not a calibrated
-overlay. The final photon/electron sketch has no spatial connection to
-the atmospheric diagram, no calibrated trajectories or energies, and
-no source-region or EMP prediction. All transitions are derived from
-the presentation timeline and are reversible when seeking. No new
-dependencies or external assets.
-
-References: NASA's atmospheric layer overview below and OpenStax,
-University Physics Volume 3, section 6.3, The Compton Effect:
+Reference: OpenStax University Physics Volume 3, section 6.3,
 https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect
 
 ### Scientific context for high-altitude EMP
@@ -153,9 +133,8 @@ chapters, scrub playback, and verify play/pause and end-of-story behavior.
 
 ## Scope
 
-Three introductory chapters share a planetary scene; two additional
-chapters use a detached artistic title illustration, and one uses a
-compressed atmospheric infographic and separate microscopic sketch. The optional
+Three introductory chapters share a planetary scene; the other two use
+an atmospheric diagram and an independent 3D laboratory. The optional
 NASA imagery is a historical composite; the fallback is not geographic data.
 The atmospheric rim is not to scale. The timeline is authored documentary time. There is no physical
 source, field solver, exposure map, interaction calculation or predictive

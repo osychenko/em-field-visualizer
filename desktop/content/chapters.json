@@ -20,28 +20,21 @@
       "title": "Evidence and interpretation",
       "duration_seconds": 10,
       "kind": "Scientific literacy",
-      "body": "Historical observations, analytical physics and schematic illustrations have different evidential roles. The following chapters introduce high-altitude nuclear events and the concept of ionizing radiation using separate artistic title illustrations."
-    },
-    {
-      "id": "event_context",
-      "title": "An energetic event in space",
-      "duration_seconds": 8,
-      "kind": "Historical context / symbolic illustration",
-      "body": "High-altitude nuclear tests demonstrated that an energetic event in space can have consequences beyond the immediate location of the explosion. This detached visual symbol represents the idea of energy release, without depicting an actual detonation, position or affected region."
-    },
-    {
-      "id": "radiation_concept",
-      "title": "Invisible radiation",
-      "duration_seconds": 10,
-      "kind": "Scientific concept / symbolic illustration",
-      "body": "Gamma rays are high-energy electromagnetic radiation that human eyes cannot see. Radiation may transfer energy to matter through interactions. The three-dimensional emblem is an artistic title graphic: its rings do not represent trajectories, flux, propagation speed or the extent of exposure."
+      "body": "Historical observations, analytical physics and schematic illustrations have different evidential roles. Next, explore the structure of the atmosphere and a separate microscopic textbook illustration."
     },
     {
       "id": "atmosphere_exhibit",
       "title": "From globe to atmospheric cutaway",
-      "duration_seconds": 30,
-      "kind": "Atmospheric infographic / isolated physics vignette",
-      "body": "The atmosphere is a material environment for radiation interactions. This chapter moves from the Earth view to a compressed atmospheric diagram, then to a separate illustration of photon–electron scattering. The lower layers have relative thicknesses based on NASA's approximate boundaries; the upper scale is compressed. The natural ionosphere overlaps conventional regions. Neither the atmospheric graphic nor the microscopic sketch identifies a nuclear EMP source zone."
+      "duration_seconds": 24,
+      "kind": "Atmospheric infographic",
+      "body": "Move from the Earth view to a compressed atmospheric diagram. The lower layers have relative thicknesses based on NASA's approximate boundaries; the upper scale is compressed. The natural ionosphere overlaps conventional regions. This diagram does not identify a nuclear EMP source zone."
+    },
+    {
+      "id": "compton_lab",
+      "title": "Compton scattering — microscopic laboratory",
+      "duration_seconds": 12,
+      "kind": "Independent 3D textbook illustration",
+      "body": "A photon scattering from an electron transfers energy and momentum. The outgoing photon has lower energy and the electron recoils. Gamma radiation is invisible; colors and arrow lengths here are explanatory symbols, not measured energies, trajectories or fields. This is an independent single-interaction example, not connected to a geographic event."
     }
   ]
 }

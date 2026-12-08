@@ -6,7 +6,7 @@ const PlanetShader = preload("res://shaders/planet.gdshader")
 const RimShader = preload("res://shaders/atmosphere.gdshader")
 const StarShader = preload("res://shaders/stars.gdshader")
 const Director = preload("res://scripts/documentary_director.gd")
-const RadiationTitle = preload("res://scripts/radiation_title.gd")
+const ComptonLab = preload("res://scripts/compton_lab.gd")
 const AtmosphereExhibit = preload("res://scripts/atmosphere_exhibit.gd")
 const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
 const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
@@ -21,7 +21,7 @@ var story_timeline: HSlider
 var story_time_label: Label
 var rim_material: ShaderMaterial
 var earth_group: Node3D
-var radiation_title: RadiationTitle
+var compton_lab: ComptonLab
 var atmosphere_exhibit: AtmosphereExhibit
 var exhibit_note: Label
 var emp_context: VBoxContainer
@@ -82,7 +82,7 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 22B revised · globe to cutaway"
+	subtitle.text = "Interactive scientific documentary · Phase 22C · microscopic laboratory"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -146,7 +146,7 @@ func build_ui() -> void:
 		"E2: secondary radiation processes.",
 		"E3: large-scale disturbances of the magnetic environment and electromagnetic induction.",
 		"The ionosphere is a naturally ionized region overlapping the conventional atmospheric layers. It matters for plasma physics and radio propagation; it is not an EMP source-region map.",
-		"The place where a disturbance originates is not necessarily the place where its effects are observed. This display does not map or rank layers by EMP production. The microscopic sketch is a separate example."
+		"The place where a disturbance originates is not necessarily the place where its effects are observed. This display does not map or rank layers by EMP production. The next chapter is an independent textbook example."
 	]:
 		var explanation_label := Label.new()
 		explanation_label.text = explanation
@@ -316,8 +316,8 @@ func build_world() -> void:
 	rim_material = atmosphere.material_override as ShaderMaterial
 	rim_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
 	earth_group.add_child(atmosphere)
-	radiation_title = RadiationTitle.new()
-	world.add_child(radiation_title)
+	compton_lab = ComptonLab.new()
+	world.add_child(compton_lab)
 	camera = OrbitCamera.new()
 	camera.fov = 43.0
 	camera.near = 0.05
@@ -426,20 +426,20 @@ func refresh() -> void:
 	story_time_label.text = "Complete tour  ·  %.1f / %.1f s" % [playback.elapsed(), playback.total_duration()]
 	var fraction: float = playback.position / playback.duration()
 	var chapter_id: String = playback.chapters[playback.index]["id"]
-	radiation_title.present(chapter_id, fraction)
+	compton_lab.present(chapter_id, fraction)
 	atmosphere_exhibit.present(chapter_id, fraction)
-	earth_group.visible = not radiation_title.visible and (not atmosphere_exhibit.active or atmosphere_exhibit.needs_globe())
-	exhibit_note.visible = atmosphere_exhibit.active
+	earth_group.visible = not compton_lab.visible and (not atmosphere_exhibit.active or atmosphere_exhibit.needs_globe())
+	exhibit_note.visible = atmosphere_exhibit.active or compton_lab.visible
 	emp_context.visible = atmosphere_exhibit.active
 	if atmosphere_exhibit.active:
 		match atmosphere_exhibit.stage:
 			0: view_label.text = "VIEW: PLANETARY CONTEXT"
 			1: view_label.text = "VIEW: CURVED-TO-FLAT TRANSITION"
 			2: view_label.text = "VIEW: COMPRESSED ATMOSPHERE"
-			3: view_label.text = "VIEW: SEPARATE MICROSCOPIC SKETCH"
 		exhibit_note.text = atmosphere_exhibit.current_note()
-	elif radiation_title.visible:
-		view_label.text = "VIEW: ABSTRACT TITLE ILLUSTRATION"
+	elif compton_lab.visible:
+		view_label.text = "VIEW: INDEPENDENT MICROSCOPIC LAB"
+		exhibit_note.text = compton_lab.current_note()
 	else:
 		view_label.text = "VIEW: EARTH FROM SPACE"
 	caption_label.text = director.caption(playback.index, fraction)
