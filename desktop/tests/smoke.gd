@@ -23,6 +23,7 @@ func run() -> void:
 	var ok := true
 	ok = require(app.playback.chapters.size() == 3, "content loaded") and ok
 	ok = require(app.camera.current, "camera active") and ok
+	app.set_cinematic(false)
 	app.camera.zoom(0.01)
 	ok = require(is_equal_approx(app.camera.distance, 2.0), "bounded zoom") and ok
 	app.camera.reset_view()
@@ -55,6 +56,28 @@ func run() -> void:
 	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 10.0), "stop at end") and ok
 	app.select_chapter(0)
 	ok = require(app.playback.position == 0.0 and not app.playback.playing, "restart") and ok
+	ok = require(is_equal_approx(app.playback.total_duration(), 32.0), "total tour duration") and ok
+	app.set_cinematic(true)
+	app.playback.seek_story(12.0)
+	app.refresh()
+	ok = require(app.playback.index == 1 and is_equal_approx(app.playback.position, 0.0), "global seek boundary") and ok
+	var left: Vector3 = app.director.pose(0, 1.0)
+	var right: Vector3 = app.director.pose(1, 0.0)
+	ok = require(left.is_equal_approx(right), "continuous authored camera") and ok
+	app.playback.seek_story(17.0)
+	app.refresh()
+	ok = require(is_equal_approx(app.camera.distance, 3.25), "authored camera interpolation") and ok
+	ok = require(app.caption_label.text == "A closer view is not a microscopic simulation", "synchronized caption") and ok
+	app.set_cinematic(false)
+	var manual_distance: float = app.camera.distance
+	app.playback.seek_story(30.0)
+	app.refresh()
+	ok = require(is_equal_approx(app.camera.distance, manual_distance), "manual camera override") and ok
+	app.set_cinematic(true)
+	ok = require(not is_equal_approx(app.camera.distance, manual_distance), "resume documentary camera") and ok
+	app.playback.seek_story(100.0)
+	app.refresh()
+	ok = require(is_equal_approx(app.playback.elapsed(), 32.0) and not app.playback.playing, "global end clamp") and ok
 	if ok:
-		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets and quality")
+		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality and documentary camera")
 	quit(0 if ok else 1)

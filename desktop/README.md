@@ -1,4 +1,4 @@
-# Earth / Radiation / Fields — Phase 21B
+# Earth / Radiation / Fields — Phase 21C
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
@@ -55,6 +55,24 @@ remains full resolution. The FPS readout is the engine-wide frame rate,
 not a GPU benchmark. The lighting is decorative rather than astronomical
 or photometric; no date, source position or environmental field is modeled.
 
+## Guided planetary tour
+
+The introductory three chapters now have fixed, continuous authored camera
+tracks and captions. The chapter timeline and complete-tour timeline are
+synchronized with the camera and text; their values represent presentation
+seconds only. Playback advances through the chapters. Restart tour goes
+back to the first chapter. Dragging, zooming, choosing a camera preset or
+resetting the camera disables Follow documentary camera so manual
+inspection remains possible. Enable the toggle to return to the authored
+view at the current position. This is a guided Earth tour, not yet a set
+of separate rendered microscopic scenes.
+
+The revised atmospheric glow uses additive blending and a soft silhouette
+fade rather than a hard translucent boundary. The slider changes artistic
+brightness only. No bloom post-processing or atmospheric density model
+is required. The exact visual appearance still needs local graphical
+verification in the Compatibility renderer.
+
 ## Test
 
 From the repository root:
@@ -65,7 +83,8 @@ godot --headless --path desktop --script res://tests/smoke.gd
 ```
 
 The smoke test checks startup, chapter content, orbit limits/reset and
-playback transitions, view presets, layer state and render scale. Headless checks do not establish graphical fidelity
+playback transitions, view presets, layer state, render scale, global seek,
+continuous camera tracks, captions and manual camera override. Headless checks do not establish graphical fidelity
 or hardware rendering performance. For visual acceptance, run F5 locally,
 drag to orbit, scroll to zoom, reset the camera, toggle the rim, select
 chapters, scrub playback, and verify play/pause and end-of-story behavior.
