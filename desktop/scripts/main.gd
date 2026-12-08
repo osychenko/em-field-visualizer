@@ -10,8 +10,8 @@ const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
 const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
 const CLOUD_PATH := "res://assets/earth/earth_cloudy.jpg"
 
-var playback = Playback.new()
-var director = Director.new()
+var playback: Playback = Playback.new()
+var director: Director = Director.new()
 var cinematic: bool = true
 var cinematic_toggle: CheckButton
 var caption_label: Label
@@ -371,7 +371,7 @@ func refresh() -> void:
 	timeline.set_value_no_signal(playback.position)
 	story_timeline.set_value_no_signal(playback.elapsed())
 	story_time_label.text = "Complete tour  ·  %.1f / %.1f s" % [playback.elapsed(), playback.total_duration()]
-	var fraction := playback.position / playback.duration()
+	var fraction: float = playback.position / playback.duration()
 	caption_label.text = director.caption(playback.index, fraction)
 	if cinematic:
 		camera.set_authored_pose(director.pose(playback.index, fraction))
