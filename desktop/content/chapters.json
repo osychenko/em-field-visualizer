@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "chapters": [
+    {
+      "id": "earth",
+      "title": "Earth from space",
+      "duration_seconds": 12,
+      "kind": "Schematic environment",
+      "body": "Earth has a thin atmosphere relative to its size. This stylized sphere and luminous rim introduce the planetary perspective. Surface colors and atmosphere thickness are illustrative, not geographical or scientific data."
+    },
+    {
+      "id": "scales",
+      "title": "From planet to laboratory",
+      "duration_seconds": 10,
+      "kind": "Scale explanation",
+      "body": "Planetary views and microscopic physics use different spatial scales. Later chapters will use separate authored scenes with explicit scale labels. No physical time or length is inferred from this camera motion."
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence and interpretation",
+      "duration_seconds": 10,
+      "kind": "Scientific literacy",
+      "body": "Historical observations, analytical physics and schematic illustrations have different evidential roles. This foundation currently contains only the planetary scene and narrative controls. Additional educational chapters will be authored separately."
+    }
+  ]
+}
