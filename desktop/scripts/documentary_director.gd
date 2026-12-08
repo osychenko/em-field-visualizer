@@ -6,22 +6,20 @@ const TRACKS := [
 	[Vector3(0.40, 0.20, 4.2), Vector3(0.95, 0.35, 3.6)],
 	[Vector3(0.95, 0.35, 3.6), Vector3(1.45, 0.15, 2.9)],
 	[Vector3(1.45, 0.15, 2.9), Vector3(2.05, 0.40, 4.5)],
-	[Vector3(2.05, 0.40, 4.5), Vector3(2.05, 0.40, 4.5)],
-	[Vector3(2.05, 0.40, 4.5), Vector3(2.40, 0.28, 4.2)],
-	[Vector3(0.20, 0.10, 4.2), Vector3(0.20, 0.10, 2.7)]
+	[Vector3(2.05, 0.40, 4.5), Vector3(0.20, 0.10, 2.7)],
+	[Vector3(0.0, 0.03, 4.3), Vector3(0.28, 0.12, 4.3)]
 ]
 const CAPTIONS := [
 	["A planetary perspective", "A thin luminous atmosphere"],
 	["Changing the viewing scale", "A closer view is not a microscopic simulation"],
 	["Observe, explain, distinguish", "Illustrations are not measurements"],
-	["A high-altitude nuclear event: historical context", "Energy release is represented by a symbolic title"],
-	["Gamma radiation is invisible to the human eye", "The rings are a graphic symbol, not wavefronts"],
-	["From the planetary view to a compressed diagram", "Atmosphere and microscopic interactions: distinct scales"]
+	["From the planetary view to a compressed diagram", "Atmospheric structure, not an interaction map"],
+	["A photon and an electron", "Scattered photon and recoil electron"]
 ]
 
 func pose(index: int, fraction: float) -> Vector3:
 	var t := clampf(fraction, 0.0, 1.0)
-	if index == 5:
+	if index == 3:
 		t = clampf(t / 0.31, 0.0, 1.0)
 	var eased := t*t*(3.0-2.0*t)
 	var start: Vector3 = TRACKS[index][0]

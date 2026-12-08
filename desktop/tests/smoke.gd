@@ -36,7 +36,7 @@ func run() -> void:
 		quit(1)
 		return
 	var ok := true
-	ok = require(app.playback.chapters.size() == 6, "content loaded") and ok
+	ok = require(app.playback.chapters.size() == 5, "content loaded") and ok
 	ok = require(app.camera.current, "camera active") and ok
 	app.set_cinematic(false)
 	app.camera.zoom(0.01)
@@ -68,10 +68,10 @@ func run() -> void:
 	ok = require(app.playback.index == 2 and is_equal_approx(app.playback.position, 1.0), "next chapter playback") and ok
 	app.playback.tick(100.0)
 	app.refresh()
-	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 30.0) and app.playback.index == 5, "stop at end") and ok
+	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 12.0) and app.playback.index == 4, "stop at end") and ok
 	app.select_chapter(0)
 	ok = require(app.playback.position == 0.0 and not app.playback.playing, "restart") and ok
-	ok = require(is_equal_approx(app.playback.total_duration(), 80.0), "total tour duration") and ok
+	ok = require(is_equal_approx(app.playback.total_duration(), 68.0), "total tour duration") and ok
 	app.set_cinematic(true)
 	app.playback.seek_story(12.0)
 	app.refresh()
@@ -92,31 +92,28 @@ func run() -> void:
 	ok = require(not is_equal_approx(app.camera.distance, manual_distance), "resume documentary camera") and ok
 	app.playback.seek_story(100.0)
 	app.refresh()
-	ok = require(is_equal_approx(app.playback.elapsed(), 80.0) and not app.playback.playing, "global end clamp") and ok
+	ok = require(is_equal_approx(app.playback.elapsed(), 68.0) and not app.playback.playing, "global end clamp") and ok
 	app.select_chapter(3)
-	ok = require(app.radiation_title.visible and not app.earth_group.visible, "detached event title") and ok
-	ok = require(not app.radiation_title.rings[0].visible, "event symbol only") and ok
-	app.select_chapter(4)
-	ok = require(app.radiation_title.rings[0].visible, "radiation concept emblem") and ok
-	app.select_chapter(5)
 	ok = require(app.atmosphere_exhibit.active and app.earth_group.visible and not app.atmosphere_exhibit.visible, "planetary opening") and ok
 	ok = require(app.exhibit_note.visible and app.emp_context.visible, "scientific context visible") and ok
-	app.playback.seek(7.5)
+	app.playback.seek(6.0)
 	app.refresh()
-	ok = require(app.atmosphere_exhibit.stage == 1 and app.atmosphere_exhibit.visible and app.earth_group.visible, "globe dissolve") and ok
-	ok = require(app.atmosphere_exhibit.unfold > 0.0 and app.atmosphere_exhibit.unfold < 1.0, "curved intermediate") and ok
+	ok = require(app.atmosphere_exhibit.stage == 1 and app.earth_group.visible, "globe dissolve") and ok
 	app.playback.seek(18.0)
 	app.refresh()
-	ok = require(app.atmosphere_exhibit.stage == 2 and is_equal_approx(app.atmosphere_exhibit.unfold, 1.0) and not app.earth_group.visible, "flat diagram") and ok
-	app.playback.seek(27.0)
+	ok = require(app.atmosphere_exhibit.stage == 2 and not app.earth_group.visible, "flat diagram") and ok
+	app.select_chapter(4)
+	ok = require(app.compton_lab.visible and not app.earth_group.visible and not app.atmosphere_exhibit.visible, "independent laboratory") and ok
+	ok = require(app.compton_lab.initial_electron.visible and not app.compton_lab.scattered.visible, "initial illustration") and ok
+	app.playback.seek(6.0)
 	app.refresh()
-	ok = require(app.atmosphere_exhibit.stage == 3 and not app.earth_group.visible and not app.radiation_title.visible, "separate microscopic sketch") and ok
+	ok = require(app.compton_lab.scattered.visible and app.compton_lab.recoil.visible and not app.compton_lab.initial_electron.visible, "outgoing symbols") and ok
 	app.playback.seek(0.0)
 	app.refresh()
-	ok = require(app.earth_group.visible and not app.atmosphere_exhibit.visible, "reverse seek restores globe") and ok
+	ok = require(not app.compton_lab.recoil.visible, "reversible laboratory") and ok
 	app.playback.seek_story(5.0)
 	app.refresh()
-	ok = require(app.earth_group.visible and not app.radiation_title.visible and not app.atmosphere_exhibit.visible and not app.exhibit_note.visible and not app.emp_context.visible, "return to Earth") and ok
+	ok = require(app.earth_group.visible and not app.compton_lab.visible and not app.atmosphere_exhibit.visible and not app.exhibit_note.visible and not app.emp_context.visible, "return to Earth") and ok
 	if ok:
-		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera, title and revised atmosphere scenes")
+		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera, atmosphere and independent laboratory scenes")
 	quit(0 if ok else 1)
