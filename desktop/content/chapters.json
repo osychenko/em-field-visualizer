@@ -38,10 +38,10 @@
     },
     {
       "id": "atmosphere_exhibit",
-      "title": "A tour of the atmosphere",
-      "duration_seconds": 15,
-      "kind": "Independent classroom illustration",
-      "body": "The atmosphere is the material environment for radiation interactions, while Earth's magnetic environment provides another part of the scientific context for high-altitude EMP. The five conventional atmospheric regions do not define EMP production zones. This classroom cutaway uses equal display bands for readability. The highlighting identifies the current narration topic, not interaction strength or exposure."
+      "title": "From globe to atmospheric cutaway",
+      "duration_seconds": 30,
+      "kind": "Atmospheric infographic / isolated physics vignette",
+      "body": "The atmosphere is a material environment for radiation interactions. This chapter moves from the Earth view to a compressed atmospheric diagram, then to a separate illustration of photon–electron scattering. The lower layers have relative thicknesses based on NASA's approximate boundaries; the upper scale is compressed. The natural ionosphere overlaps conventional regions. Neither the atmospheric graphic nor the microscopic sketch identifies a nuclear EMP source zone."
     }
   ]
 }

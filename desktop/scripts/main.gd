@@ -82,18 +82,27 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 22B · atmospheric classroom exhibit"
+	subtitle.text = "Interactive scientific documentary · Phase 22B revised · globe to cutaway"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 16)
 	layout.add_child(content)
+	var view_frame := Control.new()
+	view_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	view_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	view_frame.custom_minimum_size = Vector2(280, 260)
+	content.add_child(view_frame)
 	viewport_container = SubViewportContainer.new()
 	viewport_container.stretch = true
 	viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	viewport_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	viewport_container.custom_minimum_size = Vector2(280, 260)
-	content.add_child(viewport_container)
+	view_frame.add_child(viewport_container)
+	viewport_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	atmosphere_exhibit = AtmosphereExhibit.new()
+	view_frame.add_child(atmosphere_exhibit)
+	atmosphere_exhibit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport_container.gui_input.connect(on_view_input)
 	viewport_container.mouse_exited.connect(func(): dragging = false)
 	var sidebar := ScrollContainer.new()
@@ -137,7 +146,7 @@ func build_ui() -> void:
 		"E2: secondary radiation processes.",
 		"E3: large-scale disturbances of the magnetic environment and electromagnetic induction.",
 		"The ionosphere is a naturally ionized region overlapping the conventional atmospheric layers. It matters for plasma physics and radio propagation; it is not an EMP source-region map.",
-		"The place where a disturbance originates is not necessarily the place where its effects are observed. This display does not rank layers by EMP production."
+		"The place where a disturbance originates is not necessarily the place where its effects are observed. This display does not map or rank layers by EMP production. The microscopic sketch is a separate example."
 	]:
 		var explanation_label := Label.new()
 		explanation_label.text = explanation
@@ -309,8 +318,6 @@ func build_world() -> void:
 	earth_group.add_child(atmosphere)
 	radiation_title = RadiationTitle.new()
 	world.add_child(radiation_title)
-	atmosphere_exhibit = AtmosphereExhibit.new()
-	world.add_child(atmosphere_exhibit)
 	camera = OrbitCamera.new()
 	camera.fov = 43.0
 	camera.near = 0.05
@@ -421,11 +428,15 @@ func refresh() -> void:
 	var chapter_id: String = playback.chapters[playback.index]["id"]
 	radiation_title.present(chapter_id, fraction)
 	atmosphere_exhibit.present(chapter_id, fraction)
-	earth_group.visible = not radiation_title.visible and not atmosphere_exhibit.visible
-	exhibit_note.visible = atmosphere_exhibit.visible
-	emp_context.visible = atmosphere_exhibit.visible
-	if atmosphere_exhibit.visible:
-		view_label.text = "VIEW: CLASSROOM CUTAWAY"
+	earth_group.visible = not radiation_title.visible and (not atmosphere_exhibit.active or atmosphere_exhibit.needs_globe())
+	exhibit_note.visible = atmosphere_exhibit.active
+	emp_context.visible = atmosphere_exhibit.active
+	if atmosphere_exhibit.active:
+		match atmosphere_exhibit.stage:
+			0: view_label.text = "VIEW: PLANETARY CONTEXT"
+			1: view_label.text = "VIEW: CURVED-TO-FLAT TRANSITION"
+			2: view_label.text = "VIEW: COMPRESSED ATMOSPHERE"
+			3: view_label.text = "VIEW: SEPARATE MICROSCOPIC SKETCH"
 		exhibit_note.text = atmosphere_exhibit.current_note()
 	elif radiation_title.visible:
 		view_label.text = "VIEW: ABSTRACT TITLE ILLUSTRATION"

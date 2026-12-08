@@ -8,7 +8,7 @@ const TRACKS := [
 	[Vector3(1.45, 0.15, 2.9), Vector3(2.05, 0.40, 4.5)],
 	[Vector3(2.05, 0.40, 4.5), Vector3(2.05, 0.40, 4.5)],
 	[Vector3(2.05, 0.40, 4.5), Vector3(2.40, 0.28, 4.2)],
-	[Vector3(0.20, 0.10, 4.8), Vector3(-0.15, 0.16, 4.8)]
+	[Vector3(0.20, 0.10, 4.2), Vector3(0.20, 0.10, 2.7)]
 ]
 const CAPTIONS := [
 	["A planetary perspective", "A thin luminous atmosphere"],
@@ -16,11 +16,13 @@ const CAPTIONS := [
 	["Observe, explain, distinguish", "Illustrations are not measurements"],
 	["A high-altitude nuclear event: historical context", "Energy release is represented by a symbolic title"],
 	["Gamma radiation is invisible to the human eye", "The rings are a graphic symbol, not wavefronts"],
-	["Five named atmospheric regions", "Equal display bands are not physical thicknesses"]
+	["From the planetary view to a compressed diagram", "Atmosphere and microscopic interactions: distinct scales"]
 ]
 
 func pose(index: int, fraction: float) -> Vector3:
 	var t := clampf(fraction, 0.0, 1.0)
+	if index == 5:
+		t = clampf(t / 0.31, 0.0, 1.0)
 	var eased := t*t*(3.0-2.0*t)
 	var start: Vector3 = TRACKS[index][0]
 	var finish: Vector3 = TRACKS[index][1]
