@@ -86,20 +86,30 @@ or transport are implemented. The artistic chapters are synchronized
 with the same chapter/global timeline and camera controls; seeking back
 restores the Earth scene and its previous layer settings.
 
-## Phase 22B — Atmospheric classroom cutaway
+## Phase 22B revised — Globe to atmospheric cutaway
 
-Select **A tour of the atmosphere** in the chapter selector. This sixth
-chapter uses a detached, rotatable 3D classroom display with five named
-bands and a ground-colored base. All bands have equal display height.
-Each is highlighted in turn as its explanatory note appears in the
-sidebar; the sequence is reversible by scrubbing. The labels, colors,
-positions and highlight timing are artistic and not calibrated to physical
-altitude, density, pressure, temperature or any interaction or exposure.
-The chapter is 15 presentation seconds (65 seconds for the complete
-tour). Entry is a scene cut to a front-facing camera track, not a
-continuous spatial zoom. Free orbit and all existing playback controls
-remain available. Returning to an Earth chapter restores the existing
-Earth scene and its visual preferences.
+Select **From globe to atmospheric cutaway**. The chapter now lasts 30
+presentation seconds (80 seconds total). It starts with the existing
+3D globe, dissolves into a separate curved educational illustration,
+straightens its bands, and finally cuts to an isolated animated Compton
+sketch. This is a cinematic diagram transition, not the projection of
+a selected geographical or physical shell. The diagram is a 2D overlay
+at native UI resolution; the globe remains rendered in its SubViewport.
+
+The lower three display bands use relative thicknesses from NASA's
+approximate conventional boundaries. Above them the vertical scale is
+compressed, and the exosphere is open-ended. The approximate boundary
+labels describe normal atmospheric structure only. The ionosphere is
+described as an overlapping natural plasma region, not a calibrated
+overlay. The final photon/electron sketch has no spatial connection to
+the atmospheric diagram, no calibrated trajectories or energies, and
+no source-region or EMP prediction. All transitions are derived from
+the presentation timeline and are reversible when seeking. No new
+dependencies or external assets.
+
+References: NASA's atmospheric layer overview below and OpenStax,
+University Physics Volume 3, section 6.3, The Compton Effect:
+https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect
 
 ### Scientific context for high-altitude EMP
 
@@ -107,7 +117,7 @@ The cutaway includes a separate explanatory panel about the E1, E2 and E3
 mechanisms, the natural ionosphere, and the difference between where a
 physical disturbance originates and where its effects are observed.
 Layer notes relate ordinary atmospheric phenomena to the documentary.
-The conventional layer names and equal-height artwork are not used to
+The conventional layer names and compressed diagram are not used to
 identify or rank EMP generation regions, calculate a source distribution,
 or infer effects. The panel is visible only during the atmosphere chapter.
 
@@ -145,7 +155,7 @@ chapters, scrub playback, and verify play/pause and end-of-story behavior.
 
 Three introductory chapters share a planetary scene; two additional
 chapters use a detached artistic title illustration, and one uses a
-separate classroom atmospheric exhibit. The optional
+compressed atmospheric infographic and separate microscopic sketch. The optional
 NASA imagery is a historical composite; the fallback is not geographic data.
 The atmospheric rim is not to scale. The timeline is authored documentary time. There is no physical
 source, field solver, exposure map, interaction calculation or predictive
