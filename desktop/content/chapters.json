@@ -35,6 +35,13 @@
       "duration_seconds": 10,
       "kind": "Scientific concept / symbolic illustration",
       "body": "Gamma rays are high-energy electromagnetic radiation that human eyes cannot see. Radiation may transfer energy to matter through interactions. The three-dimensional emblem is an artistic title graphic: its rings do not represent trajectories, flux, propagation speed or the extent of exposure."
+    },
+    {
+      "id": "atmosphere_exhibit",
+      "title": "A tour of the atmosphere",
+      "duration_seconds": 15,
+      "kind": "Independent classroom illustration",
+      "body": "The atmosphere is commonly described using five named regions. Their real boundaries are not sharp and the regions differ greatly in extent. This standalone cutaway gives each region an equal display band for readability. Colors and highlighting are presentation choices, not density, pressure, temperature, exposure or interaction strength."
     }
   ]
 }

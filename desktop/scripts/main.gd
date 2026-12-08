@@ -7,6 +7,7 @@ const RimShader = preload("res://shaders/atmosphere.gdshader")
 const StarShader = preload("res://shaders/stars.gdshader")
 const Director = preload("res://scripts/documentary_director.gd")
 const RadiationTitle = preload("res://scripts/radiation_title.gd")
+const AtmosphereExhibit = preload("res://scripts/atmosphere_exhibit.gd")
 const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
 const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
 const CLOUD_PATH := "res://assets/earth/earth_cloudy.jpg"
@@ -21,6 +22,8 @@ var story_time_label: Label
 var rim_material: ShaderMaterial
 var earth_group: Node3D
 var radiation_title: RadiationTitle
+var atmosphere_exhibit: AtmosphereExhibit
+var exhibit_note: Label
 var view_label: Label
 var camera: OrbitCamera
 var planet: MeshInstance3D
@@ -78,7 +81,7 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 22A · radiation documentary introduction"
+	subtitle.text = "Interactive scientific documentary · Phase 22B · atmospheric classroom exhibit"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -115,6 +118,11 @@ func build_ui() -> void:
 	body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body_label.custom_minimum_size.x = 310
 	panel.add_child(body_label)
+	exhibit_note = Label.new()
+	exhibit_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	exhibit_note.modulate = Color("#a5d9fa")
+	exhibit_note.visible = false
+	panel.add_child(exhibit_note)
 	var note := Label.new()
 	note.text = "NOT TO SCALE · No physical source or effects calculation. Timeline is documentary playback."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -276,6 +284,8 @@ func build_world() -> void:
 	earth_group.add_child(atmosphere)
 	radiation_title = RadiationTitle.new()
 	world.add_child(radiation_title)
+	atmosphere_exhibit = AtmosphereExhibit.new()
+	world.add_child(atmosphere_exhibit)
 	camera = OrbitCamera.new()
 	camera.fov = 43.0
 	camera.near = 0.05
@@ -385,8 +395,16 @@ func refresh() -> void:
 	var fraction: float = playback.position / playback.duration()
 	var chapter_id: String = playback.chapters[playback.index]["id"]
 	radiation_title.present(chapter_id, fraction)
-	earth_group.visible = not radiation_title.visible
-	view_label.text = "VIEW: ABSTRACT TITLE ILLUSTRATION" if radiation_title.visible else "VIEW: EARTH FROM SPACE"
+	atmosphere_exhibit.present(chapter_id, fraction)
+	earth_group.visible = not radiation_title.visible and not atmosphere_exhibit.visible
+	exhibit_note.visible = atmosphere_exhibit.visible
+	if atmosphere_exhibit.visible:
+		view_label.text = "VIEW: CLASSROOM CUTAWAY"
+		exhibit_note.text = atmosphere_exhibit.current_note()
+	elif radiation_title.visible:
+		view_label.text = "VIEW: ABSTRACT TITLE ILLUSTRATION"
+	else:
+		view_label.text = "VIEW: EARTH FROM SPACE"
 	caption_label.text = director.caption(playback.index, fraction)
 	if cinematic:
 		camera.set_authored_pose(director.pose(playback.index, fraction))
