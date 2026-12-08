@@ -112,7 +112,10 @@ func run() -> void:
 	app.refresh()
 	ok = require(not app.compton_lab.recoil.visible, "reversible laboratory") and ok
 	app.select_chapter(5)
-	ok = require(app.magnetic_exhibit.visible and not app.earth_group.visible and not app.compton_lab.visible and not app.magnetic_exhibit.visible and not app.atmosphere_exhibit.visible, "independent magnetic exhibit") and ok
+	ok = require(app.magnetic_exhibit.visible, "magnetic exhibit visible") and ok
+	ok = require(not app.earth_group.visible, "Earth hidden in magnetic exhibit") and ok
+	ok = require(not app.compton_lab.visible, "Compton lab hidden in magnetic exhibit") and ok
+	ok = require(not app.atmosphere_exhibit.visible and not app.atmosphere_exhibit.active, "atmospheric exhibit inactive in magnetic exhibit") and ok
 	ok = require(app.magnetic_exhibit.compass.visible and not app.magnetic_exhibit.parallel_card.visible and not app.magnetic_exhibit.transverse_card.visible, "compass opening") and ok
 	app.playback.seek(6.0)
 	app.refresh()
@@ -126,6 +129,7 @@ func run() -> void:
 	app.playback.seek_story(5.0)
 	app.refresh()
 	ok = require(app.earth_group.visible and not app.compton_lab.visible and not app.atmosphere_exhibit.visible and not app.exhibit_note.visible and not app.emp_context.visible, "return to Earth") and ok
+	ok = require(not app.magnetic_exhibit.visible, "magnetic exhibit hidden on return to Earth") and ok
 	if ok:
 		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera, atmosphere, independent laboratory and magnetic exhibit")
 	quit(0 if ok else 1)
