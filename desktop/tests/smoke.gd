@@ -36,7 +36,7 @@ func run() -> void:
 		quit(1)
 		return
 	var ok := true
-	ok = require(app.playback.chapters.size() == 3, "content loaded") and ok
+	ok = require(app.playback.chapters.size() == 5, "content loaded") and ok
 	ok = require(app.camera.current, "camera active") and ok
 	app.set_cinematic(false)
 	app.camera.zoom(0.01)
@@ -68,10 +68,10 @@ func run() -> void:
 	ok = require(app.playback.index == 2 and is_equal_approx(app.playback.position, 1.0), "next chapter playback") and ok
 	app.playback.tick(100.0)
 	app.refresh()
-	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 10.0), "stop at end") and ok
+	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 10.0) and app.playback.index == 4, "stop at end") and ok
 	app.select_chapter(0)
 	ok = require(app.playback.position == 0.0 and not app.playback.playing, "restart") and ok
-	ok = require(is_equal_approx(app.playback.total_duration(), 32.0), "total tour duration") and ok
+	ok = require(is_equal_approx(app.playback.total_duration(), 50.0), "total tour duration") and ok
 	app.set_cinematic(true)
 	app.playback.seek_story(12.0)
 	app.refresh()
@@ -92,7 +92,15 @@ func run() -> void:
 	ok = require(not is_equal_approx(app.camera.distance, manual_distance), "resume documentary camera") and ok
 	app.playback.seek_story(100.0)
 	app.refresh()
-	ok = require(is_equal_approx(app.playback.elapsed(), 32.0) and not app.playback.playing, "global end clamp") and ok
+	ok = require(is_equal_approx(app.playback.elapsed(), 50.0) and not app.playback.playing, "global end clamp") and ok
+	app.select_chapter(3)
+	ok = require(app.radiation_title.visible and not app.earth_group.visible, "detached event title") and ok
+	ok = require(not app.radiation_title.rings[0].visible, "event symbol only") and ok
+	app.select_chapter(4)
+	ok = require(app.radiation_title.rings[0].visible, "radiation concept emblem") and ok
+	app.playback.seek_story(5.0)
+	app.refresh()
+	ok = require(app.earth_group.visible and not app.radiation_title.visible, "return to Earth") and ok
 	if ok:
-		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality and documentary camera")
+		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera and title scene")
 	quit(0 if ok else 1)

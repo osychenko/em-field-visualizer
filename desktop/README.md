@@ -1,4 +1,4 @@
-# Earth / Radiation / Fields — Phase 21C
+# Earth / Radiation / Fields — Phase 22A
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
@@ -57,21 +57,34 @@ or photometric; no date, source position or environmental field is modeled.
 
 ## Guided planetary tour
 
-The introductory three chapters now have fixed, continuous authored camera
+The introductory three Earth chapters have fixed, continuous authored camera
 tracks and captions. The chapter timeline and complete-tour timeline are
 synchronized with the camera and text; their values represent presentation
 seconds only. Playback advances through the chapters. Restart tour goes
 back to the first chapter. Dragging, zooming, choosing a camera preset or
 resetting the camera disables Follow documentary camera so manual
 inspection remains possible. Enable the toggle to return to the authored
-view at the current position. This is a guided Earth tour, not yet a set
-of separate rendered microscopic scenes.
+view at the current position. The tour includes a detached 3D title illustration for two additional
+chapters. Microscopic laboratory scenes are not implemented yet.
 
 The revised atmospheric glow uses additive blending and a soft silhouette
 fade rather than a hard translucent boundary. The slider changes artistic
 brightness only. No bloom post-processing or atmospheric density model
 is required. The exact visual appearance still needs local graphical
 verification in the Compatibility renderer.
+
+## Phase 22A — Radiation documentary introduction
+
+The documentary now has five chapters and a 50-second presentation
+timeline. After the three introductory Earth chapters, it switches to an
+abstract 3D title illustration for an energetic event in space and the
+concept of invisible gamma radiation. Earth is hidden during these two
+chapters. A fixed geometric emblem changes color and rotates slowly; it
+does not represent a source position, physical wavefront, trajectory,
+exposure region or field. No flashes, physical scales, radiation parameters
+or transport are implemented. The artistic chapters are synchronized
+with the same chapter/global timeline and camera controls; seeking back
+restores the Earth scene and its previous layer settings.
 
 ## Test
 
@@ -93,11 +106,12 @@ chapters, scrub playback, and verify play/pause and end-of-story behavior.
 
 ## Scope
 
-Three introductory chapters share a planetary scene. The optional
+Three introductory chapters share a planetary scene; two additional
+chapters use a detached artistic title illustration. The optional
 NASA imagery is a historical composite; the fallback is not geographic data.
 The atmospheric rim is not to scale. The timeline is authored documentary time. There is no physical
 source, field solver, exposure map, interaction calculation or predictive
-output. No explosion animation is included in this foundation. Later
+output. No physical explosion animation or effects calculation is included. Later
 educational scenes can be authored separately. The existing Python and
 web application files are unchanged.
 

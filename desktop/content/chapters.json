@@ -20,7 +20,21 @@
       "title": "Evidence and interpretation",
       "duration_seconds": 10,
       "kind": "Scientific literacy",
-      "body": "Historical observations, analytical physics and schematic illustrations have different evidential roles. This foundation currently contains only the planetary scene and narrative controls. Additional educational chapters will be authored separately."
+      "body": "Historical observations, analytical physics and schematic illustrations have different evidential roles. The following chapters introduce high-altitude nuclear events and the concept of ionizing radiation using separate artistic title illustrations."
+    },
+    {
+      "id": "event_context",
+      "title": "An energetic event in space",
+      "duration_seconds": 8,
+      "kind": "Historical context / symbolic illustration",
+      "body": "High-altitude nuclear tests demonstrated that an energetic event in space can have consequences beyond the immediate location of the explosion. This detached visual symbol represents the idea of energy release, without depicting an actual detonation, position or affected region."
+    },
+    {
+      "id": "radiation_concept",
+      "title": "Invisible radiation",
+      "duration_seconds": 10,
+      "kind": "Scientific concept / symbolic illustration",
+      "body": "Gamma rays are high-energy electromagnetic radiation that human eyes cannot see. Radiation may transfer energy to matter through interactions. The three-dimensional emblem is an artistic title graphic: its rings do not represent trajectories, flux, propagation speed or the extent of exposure."
     }
   ]
 }

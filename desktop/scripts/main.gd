@@ -6,6 +6,7 @@ const PlanetShader = preload("res://shaders/planet.gdshader")
 const RimShader = preload("res://shaders/atmosphere.gdshader")
 const StarShader = preload("res://shaders/stars.gdshader")
 const Director = preload("res://scripts/documentary_director.gd")
+const RadiationTitle = preload("res://scripts/radiation_title.gd")
 const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
 const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
 const CLOUD_PATH := "res://assets/earth/earth_cloudy.jpg"
@@ -18,6 +19,9 @@ var caption_label: Label
 var story_timeline: HSlider
 var story_time_label: Label
 var rim_material: ShaderMaterial
+var earth_group: Node3D
+var radiation_title: RadiationTitle
+var view_label: Label
 var camera: OrbitCamera
 var planet: MeshInstance3D
 var atmosphere: MeshInstance3D
@@ -74,7 +78,7 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 21C · guided planetary tour"
+	subtitle.text = "Interactive scientific documentary · Phase 22A · radiation documentary introduction"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -100,6 +104,9 @@ func build_ui() -> void:
 	kind_label = Label.new()
 	kind_label.modulate = Color("#83c9e8")
 	panel.add_child(kind_label)
+	view_label = Label.new()
+	view_label.modulate = Color("#a5d9fa")
+	panel.add_child(view_label)
 	title_label = Label.new()
 	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_label.add_theme_font_size_override("font_size", 24)
@@ -256,15 +263,19 @@ func build_world() -> void:
 	env.background_mode = Environment.BG_SKY
 	environment.environment = env
 	world.add_child(environment)
+	earth_group = Node3D.new()
+	world.add_child(earth_group)
 	planet = make_sphere(1.0, PlanetShader)
-	world.add_child(planet)
+	earth_group.add_child(planet)
 	planet_material = planet.material_override as ShaderMaterial
 	planet_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
 	load_geography()
 	atmosphere = make_sphere(1.065, RimShader)
 	rim_material = atmosphere.material_override as ShaderMaterial
 	rim_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
-	world.add_child(atmosphere)
+	earth_group.add_child(atmosphere)
+	radiation_title = RadiationTitle.new()
+	world.add_child(radiation_title)
 	camera = OrbitCamera.new()
 	camera.fov = 43.0
 	camera.near = 0.05
@@ -372,6 +383,10 @@ func refresh() -> void:
 	story_timeline.set_value_no_signal(playback.elapsed())
 	story_time_label.text = "Complete tour  ·  %.1f / %.1f s" % [playback.elapsed(), playback.total_duration()]
 	var fraction: float = playback.position / playback.duration()
+	var chapter_id: String = playback.chapters[playback.index]["id"]
+	radiation_title.present(chapter_id, fraction)
+	earth_group.visible = not radiation_title.visible
+	view_label.text = "VIEW: ABSTRACT TITLE ILLUSTRATION" if radiation_title.visible else "VIEW: EARTH FROM SPACE"
 	caption_label.text = director.caption(playback.index, fraction)
 	if cinematic:
 		camera.set_authored_pose(director.pose(playback.index, fraction))
