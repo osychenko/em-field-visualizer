@@ -19,6 +19,7 @@ import qualitative_electrodynamics as qualitative
 from globe_web import register_globe
 from simulation.scientific_dashboard import scientific_workspace, register_scientific
 from simulation.benchmarks.optical_cavity import cavity_figure
+from simulation.natural_observations import observations_panel
 
 EXPERIMENTS = {
     "earth": ("Earth and magnetic dipole",
@@ -207,7 +208,8 @@ def create_app():
             html.H2("Global environment"),
             html.P("Geographical Earth with independently selectable map and schematic environmental layers."),
             html.Iframe(id="globe-viewport", src="/globe", title="Interactive geographical Earth",
-                        className="viewport")
+                        className="viewport"),
+            observations_panel()
         ], id="globe-workspace", className="stage", style={"display": "none"}),
         html.Section([
             html.H2("Animated laboratory"),
