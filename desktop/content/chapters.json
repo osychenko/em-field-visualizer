@@ -35,6 +35,13 @@
       "duration_seconds": 10,
       "kind": "Scientific concept / symbolic illustration",
       "body": "Gamma rays are high-energy electromagnetic radiation that human eyes cannot see. Radiation may transfer energy to matter through interactions. The three-dimensional emblem is an artistic title graphic: its rings do not represent trajectories, flux, propagation speed or the extent of exposure."
+    },
+    {
+      "id": "atmosphere_exhibit",
+      "title": "A tour of the atmosphere",
+      "duration_seconds": 15,
+      "kind": "Independent classroom illustration",
+      "body": "The atmosphere is the material environment for radiation interactions, while Earth's magnetic environment provides another part of the scientific context for high-altitude EMP. The five conventional atmospheric regions do not define EMP production zones. This classroom cutaway uses equal display bands for readability. The highlighting identifies the current narration topic, not interaction strength or exposure."
     }
   ]
 }

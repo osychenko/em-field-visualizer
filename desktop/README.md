@@ -1,4 +1,4 @@
-# Earth / Radiation / Fields — Phase 22A
+# Earth / Radiation / Fields — Phase 22B
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
@@ -75,7 +75,7 @@ verification in the Compatibility renderer.
 
 ## Phase 22A — Radiation documentary introduction
 
-The documentary now has five chapters and a 50-second presentation
+Phase 22A introduced five chapters and a 50-second presentation
 timeline. After the three introductory Earth chapters, it switches to an
 abstract 3D title illustration for an energetic event in space and the
 concept of invisible gamma radiation. Earth is hidden during these two
@@ -85,6 +85,43 @@ exposure region or field. No flashes, physical scales, radiation parameters
 or transport are implemented. The artistic chapters are synchronized
 with the same chapter/global timeline and camera controls; seeking back
 restores the Earth scene and its previous layer settings.
+
+## Phase 22B — Atmospheric classroom cutaway
+
+Select **A tour of the atmosphere** in the chapter selector. This sixth
+chapter uses a detached, rotatable 3D classroom display with five named
+bands and a ground-colored base. All bands have equal display height.
+Each is highlighted in turn as its explanatory note appears in the
+sidebar; the sequence is reversible by scrubbing. The labels, colors,
+positions and highlight timing are artistic and not calibrated to physical
+altitude, density, pressure, temperature or any interaction or exposure.
+The chapter is 15 presentation seconds (65 seconds for the complete
+tour). Entry is a scene cut to a front-facing camera track, not a
+continuous spatial zoom. Free orbit and all existing playback controls
+remain available. Returning to an Earth chapter restores the existing
+Earth scene and its visual preferences.
+
+### Scientific context for high-altitude EMP
+
+The cutaway includes a separate explanatory panel about the E1, E2 and E3
+mechanisms, the natural ionosphere, and the difference between where a
+physical disturbance originates and where its effects are observed.
+Layer notes relate ordinary atmospheric phenomena to the documentary.
+The conventional layer names and equal-height artwork are not used to
+identify or rank EMP generation regions, calculate a source distribution,
+or infer effects. The panel is visible only during the atmosphere chapter.
+
+References for the broad scientific explanation:
+
+- NASA, Earth's Atmosphere: A Multi-layered Cake:
+  https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/
+- NASA, Ionosphere, Thermosphere & Mesosphere:
+  https://science.nasa.gov/heliophysics/focus-areas/ionosphere_thermosphere_mesosphere/
+- U.S. Department of Energy, Understanding Risks Associated with Electromagnetic Pulses:
+  https://www.energy.gov/oe/articles/understanding-risks-associated-electromagnetic-pulses
+
+These sources support the broad environmental and resilience context.
+E1/E2/E3 terminology also follows DOE's public EMP resilience overview.
 
 ## Test
 
@@ -107,7 +144,8 @@ chapters, scrub playback, and verify play/pause and end-of-story behavior.
 ## Scope
 
 Three introductory chapters share a planetary scene; two additional
-chapters use a detached artistic title illustration. The optional
+chapters use a detached artistic title illustration, and one uses a
+separate classroom atmospheric exhibit. The optional
 NASA imagery is a historical composite; the fallback is not geographic data.
 The atmospheric rim is not to scale. The timeline is authored documentary time. There is no physical
 source, field solver, exposure map, interaction calculation or predictive

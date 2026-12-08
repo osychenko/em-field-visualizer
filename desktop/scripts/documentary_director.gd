@@ -7,14 +7,16 @@ const TRACKS := [
 	[Vector3(0.95, 0.35, 3.6), Vector3(1.45, 0.15, 2.9)],
 	[Vector3(1.45, 0.15, 2.9), Vector3(2.05, 0.40, 4.5)],
 	[Vector3(2.05, 0.40, 4.5), Vector3(2.05, 0.40, 4.5)],
-	[Vector3(2.05, 0.40, 4.5), Vector3(2.40, 0.28, 4.2)]
+	[Vector3(2.05, 0.40, 4.5), Vector3(2.40, 0.28, 4.2)],
+	[Vector3(0.20, 0.10, 4.8), Vector3(-0.15, 0.16, 4.8)]
 ]
 const CAPTIONS := [
 	["A planetary perspective", "A thin luminous atmosphere"],
 	["Changing the viewing scale", "A closer view is not a microscopic simulation"],
 	["Observe, explain, distinguish", "Illustrations are not measurements"],
 	["A high-altitude nuclear event: historical context", "Energy release is represented by a symbolic title"],
-	["Gamma radiation is invisible to the human eye", "The rings are a graphic symbol, not wavefronts"]
+	["Gamma radiation is invisible to the human eye", "The rings are a graphic symbol, not wavefronts"],
+	["Five named atmospheric regions", "Equal display bands are not physical thicknesses"]
 ]
 
 func pose(index: int, fraction: float) -> Vector3:
