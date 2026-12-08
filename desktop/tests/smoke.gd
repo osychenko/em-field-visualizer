@@ -68,10 +68,10 @@ func run() -> void:
 	ok = require(app.playback.index == 2 and is_equal_approx(app.playback.position, 1.0), "next chapter playback") and ok
 	app.playback.tick(100.0)
 	app.refresh()
-	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 15.0) and app.playback.index == 5, "stop at end") and ok
+	ok = require(not app.playback.playing and is_equal_approx(app.playback.position, 12.0) and app.playback.index == 5, "stop at end") and ok
 	app.select_chapter(0)
 	ok = require(app.playback.position == 0.0 and not app.playback.playing, "restart") and ok
-	ok = require(is_equal_approx(app.playback.total_duration(), 83.0), "total tour duration") and ok
+	ok = require(is_equal_approx(app.playback.total_duration(), 80.0), "total tour duration") and ok
 	app.set_cinematic(true)
 	app.playback.seek_story(12.0)
 	app.refresh()
@@ -92,7 +92,7 @@ func run() -> void:
 	ok = require(not is_equal_approx(app.camera.distance, manual_distance), "resume documentary camera") and ok
 	app.playback.seek_story(100.0)
 	app.refresh()
-	ok = require(is_equal_approx(app.playback.elapsed(), 83.0) and not app.playback.playing, "global end clamp") and ok
+	ok = require(is_equal_approx(app.playback.elapsed(), 80.0) and not app.playback.playing, "global end clamp") and ok
 	app.select_chapter(3)
 	ok = require(app.atmosphere_exhibit.active and app.earth_group.visible and not app.atmosphere_exhibit.visible, "planetary opening") and ok
 	ok = require(app.exhibit_note.visible and app.emp_context.visible, "scientific context visible") and ok
@@ -112,24 +112,26 @@ func run() -> void:
 	app.refresh()
 	ok = require(not app.compton_lab.recoil.visible, "reversible laboratory") and ok
 	app.select_chapter(5)
-	ok = require(app.magnetic_exhibit.visible, "magnetic exhibit visible") and ok
-	ok = require(not app.earth_group.visible, "Earth hidden in magnetic exhibit") and ok
-	ok = require(not app.compton_lab.visible, "Compton lab hidden in magnetic exhibit") and ok
-	ok = require(not app.atmosphere_exhibit.visible and not app.atmosphere_exhibit.active, "atmospheric exhibit inactive in magnetic exhibit") and ok
-	ok = require(app.magnetic_exhibit.compass.visible and not app.magnetic_exhibit.parallel_card.visible and not app.magnetic_exhibit.transverse_card.visible, "compass opening") and ok
-	app.playback.seek(6.0)
+	ok = require(app.radiation_exhibit.visible, "radiation exhibit visible") and ok
+	ok = require(not app.earth_group.visible, "Earth hidden in radiation exhibit") and ok
+	ok = require(not app.compton_lab.visible, "Compton lab hidden in radiation exhibit") and ok
+	ok = require(not app.atmosphere_exhibit.visible and not app.atmosphere_exhibit.active, "atmospheric exhibit inactive") and ok
+	ok = require(app.radiation_exhibit.static_display.visible, "static charge opening") and ok
+	ok = require(not app.radiation_exhibit.light_display.visible, "light illustration initially hidden") and ok
+	app.playback.seek(5.0)
 	app.refresh()
-	ok = require(app.magnetic_exhibit.stage == 1 and app.magnetic_exhibit.parallel_card.visible and not app.magnetic_exhibit.compass.visible, "parallel motion card") and ok
-	app.playback.seek(12.0)
+	ok = require(app.radiation_exhibit.stage == 1 and app.radiation_exhibit.light_display.visible, "ordinary light illustration") and ok
+	ok = require(not app.radiation_exhibit.static_display.visible, "static charge hidden") and ok
+	app.playback.seek(10.0)
 	app.refresh()
-	ok = require(app.magnetic_exhibit.stage == 2 and app.magnetic_exhibit.transverse_card.visible and not app.magnetic_exhibit.parallel_card.visible, "transverse motion card") and ok
+	ok = require(app.radiation_exhibit.stage == 2, "interpretation stage") and ok
 	app.playback.seek(0.0)
 	app.refresh()
-	ok = require(app.magnetic_exhibit.stage == 0 and not app.magnetic_exhibit.transverse_card.visible, "reverse seek") and ok
+	ok = require(app.radiation_exhibit.stage == 0 and not app.radiation_exhibit.light_display.visible, "reverse seek") and ok
 	app.playback.seek_story(5.0)
 	app.refresh()
 	ok = require(app.earth_group.visible and not app.compton_lab.visible and not app.atmosphere_exhibit.visible and not app.exhibit_note.visible and not app.emp_context.visible, "return to Earth") and ok
-	ok = require(not app.magnetic_exhibit.visible, "magnetic exhibit hidden on return to Earth") and ok
+	ok = require(not app.radiation_exhibit.visible, "radiation exhibit hidden on return to Earth") and ok
 	if ok:
-		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera, atmosphere, independent laboratory and magnetic exhibit")
+		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera, atmosphere, independent laboratory and radiation exhibit")
 	quit(0 if ok else 1)

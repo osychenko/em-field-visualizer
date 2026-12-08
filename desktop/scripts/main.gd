@@ -7,7 +7,7 @@ const RimShader = preload("res://shaders/atmosphere.gdshader")
 const StarShader = preload("res://shaders/stars.gdshader")
 const Director = preload("res://scripts/documentary_director.gd")
 const ComptonLab = preload("res://scripts/compton_lab.gd")
-const MagneticExhibit = preload("res://scripts/magnetic_exhibit.gd")
+const RadiationExhibit = preload("res://scripts/radiation_exhibit.gd")
 const AtmosphereExhibit = preload("res://scripts/atmosphere_exhibit.gd")
 const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
 const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
@@ -23,7 +23,7 @@ var story_time_label: Label
 var rim_material: ShaderMaterial
 var earth_group: Node3D
 var compton_lab: ComptonLab
-var magnetic_exhibit: MagneticExhibit
+var radiation_exhibit: RadiationExhibit
 var atmosphere_exhibit: AtmosphereExhibit
 var exhibit_note: Label
 var emp_context: VBoxContainer
@@ -84,7 +84,7 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 23A.1 · magnetic-field exhibit"
+	subtitle.text = "Interactive scientific documentary · Phase 23A.2 · electromagnetic radiation"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -320,8 +320,8 @@ func build_world() -> void:
 	earth_group.add_child(atmosphere)
 	compton_lab = ComptonLab.new()
 	world.add_child(compton_lab)
-	magnetic_exhibit = MagneticExhibit.new()
-	world.add_child(magnetic_exhibit)
+	radiation_exhibit = RadiationExhibit.new()
+	world.add_child(radiation_exhibit)
 	camera = OrbitCamera.new()
 	camera.fov = 43.0
 	camera.near = 0.05
@@ -431,10 +431,10 @@ func refresh() -> void:
 	var fraction: float = playback.position / playback.duration()
 	var chapter_id: String = playback.chapters[playback.index]["id"]
 	compton_lab.present(chapter_id, fraction)
-	magnetic_exhibit.present(chapter_id, fraction)
+	radiation_exhibit.present(chapter_id, fraction)
 	atmosphere_exhibit.present(chapter_id, fraction)
-	earth_group.visible = not compton_lab.visible and not magnetic_exhibit.visible and (not atmosphere_exhibit.active or atmosphere_exhibit.needs_globe())
-	exhibit_note.visible = atmosphere_exhibit.active or compton_lab.visible or magnetic_exhibit.visible
+	earth_group.visible = not compton_lab.visible and not radiation_exhibit.visible and (not atmosphere_exhibit.active or atmosphere_exhibit.needs_globe())
+	exhibit_note.visible = atmosphere_exhibit.active or compton_lab.visible or radiation_exhibit.visible
 	emp_context.visible = atmosphere_exhibit.active
 	if atmosphere_exhibit.active:
 		match atmosphere_exhibit.stage:
@@ -445,9 +445,9 @@ func refresh() -> void:
 	elif compton_lab.visible:
 		view_label.text = "VIEW: INDEPENDENT MICROSCOPIC LAB"
 		exhibit_note.text = compton_lab.current_note()
-	elif magnetic_exhibit.visible:
-		view_label.text = "VIEW: MAGNETIC FIELD CLASSROOM"
-		exhibit_note.text = magnetic_exhibit.current_note()
+	elif radiation_exhibit.visible:
+		view_label.text = "VIEW: ELECTRIC FIELDS AND LIGHT"
+		exhibit_note.text = radiation_exhibit.current_note()
 	else:
 		view_label.text = "VIEW: EARTH FROM SPACE"
 	caption_label.text = director.caption(playback.index, fraction)

@@ -1,4 +1,4 @@
-# Earth / Radiation / Fields — Phase 23A.1
+# Earth / Radiation / Fields — Phase 23A.2
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
@@ -113,21 +113,16 @@ References for the broad scientific explanation:
 These sources support the broad environmental and resilience context.
 E1/E2/E3 terminology also follows DOE's public EMP resilience overview.
 
-## Phase 23A.1 — Magnetic-field classroom exhibit
+## Phase 23A.2 — Electric fields and radiation
 
-Select **Magnetic fields — direction and charged motion**. The sixth
-chapter introduces a standalone 3D compass illustration and two fixed
-teaching cards for motion parallel and transverse to a magnetic field.
-The three stages follow the documentary clock and can be inspected with
-orbit, zoom, pause and seeking. The scene uses no numerical field
-strength, energy, particle trajectory, physical time or geomagnetic
-calculation; no state is transferred from the Compton exhibit. Its
-duration is 15 presentation seconds, bringing the tour to 83 seconds.
-
-The standard classroom distinction is that a magnetic force is zero
-for motion parallel to the field, and when acting it is perpendicular
-to the velocity and does no work. The compass and arrows are symbols,
-not a measured field or force.
+The compass and magnetic-motion cards have been removed from the live
+documentary. Select **Electric fields and electromagnetic radiation**.
+The replacement chapter contrasts a stationary charge symbol with a
+familiar ordinary light source, then explains their distinction in the
+sidebar. The three stages use fixed artwork and synchronized narration,
+not simulated emission, propagation or fields. No state is transferred
+from the Compton exhibit. The chapter lasts 12 presentation seconds;
+the six-chapter tour lasts 80 seconds.
 
 ## Test
 
