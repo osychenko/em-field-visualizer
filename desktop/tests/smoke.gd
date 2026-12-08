@@ -27,6 +27,22 @@ func run() -> void:
 	ok = require(is_equal_approx(app.camera.distance, 2.0), "bounded zoom") and ok
 	app.camera.reset_view()
 	ok = require(is_equal_approx(app.camera.distance, 4.2), "camera reset") and ok
+	app.camera.apply_preset("Day side", app.SUN_DIRECTION)
+	ok = require(app.camera.position.normalized().dot(app.SUN_DIRECTION.normalized()) > 0.99, "day preset") and ok
+	app.camera.apply_preset("Night side", app.SUN_DIRECTION)
+	ok = require(app.camera.position.normalized().dot(app.SUN_DIRECTION.normalized()) < -0.99, "night preset") and ok
+	app.camera.apply_preset("Terminator", app.SUN_DIRECTION)
+	ok = require(absf(app.camera.position.normalized().dot(app.SUN_DIRECTION.normalized())) < 0.001, "terminator preset") and ok
+	app.camera.reset_view()
+	app.set_clouds(false)
+	app.set_stars(false)
+	ok = require(not app.clouds_visible and not app.stars_visible, "visual layer toggles") and ok
+	app.set_clouds(true)
+	app.set_stars(true)
+	app.set_quality(2)
+	ok = require(app.viewport_container.stretch_shrink == 2, "half resolution") and ok
+	app.set_quality(1)
+	ok = require(app.viewport_container.stretch_shrink == 1, "full resolution") and ok
 	app.select_chapter(1)
 	ok = require(app.title_label.text == "From planet to laboratory", "chapter selection") and ok
 	app.playback.seek(4.0)
@@ -40,5 +56,5 @@ func run() -> void:
 	app.select_chapter(0)
 	ok = require(app.playback.position == 0.0 and not app.playback.playing, "restart") and ok
 	if ok:
-		print("PASS: desktop startup, camera limits, content, chapter playback")
+		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets and quality")
 	quit(0 if ok else 1)

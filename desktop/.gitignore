@@ -1,2 +1,5 @@
 .godot/
 exports/
+/assets/earth/*.jpg
+/assets/earth/*.jpg.import
+/assets/earth/*.tmp

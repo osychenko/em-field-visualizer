@@ -5,8 +5,8 @@
       "id": "earth",
       "title": "Earth from space",
       "duration_seconds": 12,
-      "kind": "Schematic environment",
-      "body": "Earth has a thin atmosphere relative to its size. This stylized sphere and luminous rim introduce the planetary perspective. Surface colors and atmosphere thickness are illustrative, not geographical or scientific data."
+      "kind": "Illustrative planetary environment",
+      "body": "Earth has a thin atmosphere relative to its size. The luminous rim and lighting introduce the planetary perspective. The optional NASA surface and cloud imagery are historical composites, not live conditions. The procedural fallback and atmosphere thickness are illustrative."
     },
     {
       "id": "scales",

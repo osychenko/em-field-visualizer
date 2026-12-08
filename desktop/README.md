@@ -1,8 +1,8 @@
-# Earth / Radiation / Fields — Phase 21A
+# Earth / Radiation / Fields — Phase 21B
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
-network access or external textures are needed to run it.
+network access or external textures are needed to run the procedural fallback.
 
 ## Launch locally
 
@@ -28,6 +28,33 @@ path, for example:
 The example path is not a required installation location. Run on a local
 graphical desktop; the remote Ubuntu VM can be used for headless checks.
 
+## Optional NASA Earth imagery
+
+From the repository root, with the editor closed:
+
+```bash
+python desktop/tools/fetch_earth_textures.py
+```
+
+This one-time setup requires internet access and Python 3 (standard library
+only); the running desktop app does not. Alternatively download the two
+JPEGs manually using the filenames documented in
+[assets/earth/README.md](assets/earth/README.md). Open the editor again to
+import the images, then F5. The panel identifies the loaded imagery or
+procedural fallback. No texture binaries are included in Git.
+
+## Visual controls
+
+Day side, Night side, Terminator and Polar presets select viewpoints
+relative to a fixed artistic sun direction. Drag and scroll still orbit
+and zoom; Reset camera restores the original view. Clouds, atmospheric
+rim and procedural stars are independently toggleable. Clouds are either
+a static NASA composite or procedural surface art, not a 3D weather model.
+The Full/Half resolution option scales the 3D viewport only; the UI
+remains full resolution. The FPS readout is the engine-wide frame rate,
+not a GPU benchmark. The lighting is decorative rather than astronomical
+or photometric; no date, source position or environmental field is modeled.
+
 ## Test
 
 From the repository root:
@@ -38,20 +65,20 @@ godot --headless --path desktop --script res://tests/smoke.gd
 ```
 
 The smoke test checks startup, chapter content, orbit limits/reset and
-playback transitions. Headless checks do not establish graphical fidelity
+playback transitions, view presets, layer state and render scale. Headless checks do not establish graphical fidelity
 or hardware rendering performance. For visual acceptance, run F5 locally,
 drag to orbit, scroll to zoom, reset the camera, toggle the rim, select
 chapters, scrub playback, and verify play/pause and end-of-story behavior.
 
 ## Scope
 
-Three introductory chapters share a stylized planetary scene. The
-procedural surface is not geographic data; the atmospheric rim is not to
-scale. The timeline is authored documentary time. There is no physical
+Three introductory chapters share a planetary scene. The optional
+NASA imagery is a historical composite; the fallback is not geographic data.
+The atmospheric rim is not to scale. The timeline is authored documentary time. There is no physical
 source, field solver, exposure map, interaction calculation or predictive
 output. No explosion animation is included in this foundation. Later
 educational scenes can be authored separately. The existing Python and
 web application files are unchanged.
 
-All code and placeholder assets are procedural and local. No NASA imagery,
-third-party models or Blender assets have been bundled yet.
+All procedural assets are local. Optional NASA imagery is downloaded separately;
+no third-party models or Blender assets are bundled.
