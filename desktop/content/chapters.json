@@ -37,11 +37,11 @@
       "body": "A photon scattering from an electron transfers energy and momentum. The outgoing photon has lower energy and the electron recoils. Gamma radiation is invisible; colors and arrow lengths here are explanatory symbols, not measured energies, trajectories or fields. This is an independent single-interaction example, not connected to a geographic event."
     },
     {
-      "id": "magnetic_exhibit",
-      "title": "Magnetic fields — direction and charged motion",
-      "duration_seconds": 15,
-      "kind": "Independent classroom exhibit",
-      "body": "A compass illustrates magnetic-field direction. Two separate teaching cards contrast motion along and across a magnetic field. Magnetic forces can change the direction of moving charges without doing work. The exhibit uses qualitative symbols and is independent of the preceding Compton example and the geographic globe."
+      "id": "radiation_exhibit",
+      "title": "Electric fields and electromagnetic radiation",
+      "duration_seconds": 12,
+      "kind": "Independent classroom illustration",
+      "body": "A stationary electric charge has an electric field without continuously emitting radiation. Accelerating charges can emit electromagnetic radiation. Visible light from an ordinary lamp provides a familiar example of electromagnetic radiation. These separate symbols explain the distinction; they do not represent a calculated field, a particle trajectory, or an emission process."
     }
   ]
 }

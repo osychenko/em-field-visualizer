@@ -16,7 +16,7 @@ const CAPTIONS := [
 	["Observe, explain, distinguish", "Illustrations are not measurements"],
 	["From the planetary view to a compressed diagram", "Atmospheric structure, not an interaction map"],
 	["A photon and an electron", "Scattered photon and recoil electron"],
-	["Magnetic fields have direction", "Motion parallel and across a field"]
+	["A static electric field is not radiation", "Ordinary light is electromagnetic radiation"]
 ]
 
 func pose(index: int, fraction: float) -> Vector3:
