@@ -6,7 +6,7 @@ const PlanetShader = preload("res://shaders/planet.gdshader")
 const RimShader = preload("res://shaders/atmosphere.gdshader")
 
 var playback = Playback.new()
-var camera: Camera3D
+var camera: OrbitCamera
 var planet: MeshInstance3D
 var atmosphere: MeshInstance3D
 var viewport_container: SubViewportContainer
@@ -128,7 +128,10 @@ func build_ui() -> void:
 	timeline = HSlider.new()
 	timeline.step = 0.05
 	timeline.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	timeline.value_changed.connect(func(value: float): playback.seek(value); refresh())
+	timeline.value_changed.connect(func(value: float):
+		playback.seek(value)
+		refresh()
+	)
 	layout.add_child(timeline)
 	time_label = Label.new()
 	layout.add_child(time_label)
