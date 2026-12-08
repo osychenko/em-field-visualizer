@@ -24,6 +24,7 @@ var earth_group: Node3D
 var radiation_title: RadiationTitle
 var atmosphere_exhibit: AtmosphereExhibit
 var exhibit_note: Label
+var emp_context: VBoxContainer
 var view_label: Label
 var camera: OrbitCamera
 var planet: MeshInstance3D
@@ -123,6 +124,30 @@ func build_ui() -> void:
 	exhibit_note.modulate = Color("#a5d9fa")
 	exhibit_note.visible = false
 	panel.add_child(exhibit_note)
+	emp_context = VBoxContainer.new()
+	emp_context.visible = false
+	panel.add_child(emp_context)
+	var context_heading := Label.new()
+	context_heading.text = "WHY THIS MATTERS FOR EMP"
+	context_heading.modulate = Color("#83c9e8")
+	emp_context.add_child(context_heading)
+	for explanation in [
+		"Atmosphere: radiation interacts with matter and can transfer energy to electrons.",
+		"E1: prompt radiation interactions and charged-particle motion.",
+		"E2: secondary radiation processes.",
+		"E3: large-scale disturbances of the magnetic environment and electromagnetic induction.",
+		"The ionosphere is a naturally ionized region overlapping the conventional atmospheric layers. It matters for plasma physics and radio propagation; it is not an EMP source-region map.",
+		"The place where a disturbance originates is not necessarily the place where its effects are observed. This display does not rank layers by EMP production."
+	]:
+		var explanation_label := Label.new()
+		explanation_label.text = explanation
+		explanation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		emp_context.add_child(explanation_label)
+	var source_label := Label.new()
+	source_label.text = "References: NASA Heliophysics and U.S. DOE. See desktop/README.md."
+	source_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	source_label.modulate = Color("#91a4bc")
+	emp_context.add_child(source_label)
 	var note := Label.new()
 	note.text = "NOT TO SCALE · No physical source or effects calculation. Timeline is documentary playback."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -398,6 +423,7 @@ func refresh() -> void:
 	atmosphere_exhibit.present(chapter_id, fraction)
 	earth_group.visible = not radiation_title.visible and not atmosphere_exhibit.visible
 	exhibit_note.visible = atmosphere_exhibit.visible
+	emp_context.visible = atmosphere_exhibit.visible
 	if atmosphere_exhibit.visible:
 		view_label.text = "VIEW: CLASSROOM CUTAWAY"
 		exhibit_note.text = atmosphere_exhibit.current_note()

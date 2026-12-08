@@ -101,8 +101,27 @@ continuous spatial zoom. Free orbit and all existing playback controls
 remain available. Returning to an Earth chapter restores the existing
 Earth scene and its visual preferences.
 
-Reference for the named regions and broad descriptions:
-https://science.nasa.gov/earth/earth-atmosphere/.
+### Scientific context for high-altitude EMP
+
+The cutaway includes a separate explanatory panel about the E1, E2 and E3
+mechanisms, the natural ionosphere, and the difference between where a
+physical disturbance originates and where its effects are observed.
+Layer notes relate ordinary atmospheric phenomena to the documentary.
+The conventional layer names and equal-height artwork are not used to
+identify or rank EMP generation regions, calculate a source distribution,
+or infer effects. The panel is visible only during the atmosphere chapter.
+
+References for the broad scientific explanation:
+
+- NASA, Earth's Atmosphere: A Multi-layered Cake:
+  https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/
+- NASA, Ionosphere, Thermosphere & Mesosphere:
+  https://science.nasa.gov/heliophysics/focus-areas/ionosphere_thermosphere_mesosphere/
+- U.S. Department of Energy, Understanding Risks Associated with Electromagnetic Pulses:
+  https://www.energy.gov/oe/articles/understanding-risks-associated-electromagnetic-pulses
+
+These sources support the broad environmental and resilience context.
+E1/E2/E3 terminology also follows DOE's public EMP resilience overview.
 
 ## Test
 

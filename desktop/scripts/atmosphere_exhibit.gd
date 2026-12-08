@@ -4,11 +4,11 @@ extends Node3D
 
 const NAMES := ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere", "Exosphere"]
 const NOTES := [
-	"Most weather occurs in this region.",
-	"The ozone layer is located primarily here.",
-	"Many meteors become luminous in this region.",
-	"Auroras can occur in the upper atmosphere.",
-	"The outermost region gradually merges into space."
+	"Most weather occurs here. Surface observations and technological effects are distinct from the origin of a disturbance.",
+	"The ozone layer is located primarily here. Atmospheric layer names describe environmental structure, not electromagnetic effects.",
+	"Many meteors become luminous here. Visible light from atmospheric processes should not be confused with invisible ionizing radiation.",
+	"Natural auroras illustrate interactions of charged particles with atmospheric matter. They are not measurements of EMP.",
+	"The outermost region gradually merges into space. The magnetic environment extends beyond the conventional atmospheric classification."
 ]
 const COLORS := [
 	Color("#3c9ac1"), Color("#397ab6"), Color("#5266a7"),

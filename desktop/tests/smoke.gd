@@ -102,6 +102,7 @@ func run() -> void:
 	ok = require(app.atmosphere_exhibit.visible and not app.earth_group.visible and not app.radiation_title.visible, "independent atmosphere scene") and ok
 	ok = require(app.atmosphere_exhibit.bands.size() == 5 and app.atmosphere_exhibit.active_band == 0, "five display bands") and ok
 	ok = require(app.exhibit_note.visible and app.exhibit_note.text.begins_with("Troposphere"), "first layer note") and ok
+	ok = require(app.emp_context.visible, "EMP scientific context visible") and ok
 	app.playback.seek(7.5)
 	app.refresh()
 	ok = require(app.atmosphere_exhibit.active_band == 2 and app.exhibit_note.text.begins_with("Mesosphere"), "synchronized layer note") and ok
@@ -110,7 +111,7 @@ func run() -> void:
 	ok = require(app.atmosphere_exhibit.active_band == 4, "last layer clamp") and ok
 	app.playback.seek_story(5.0)
 	app.refresh()
-	ok = require(app.earth_group.visible and not app.radiation_title.visible and not app.atmosphere_exhibit.visible and not app.exhibit_note.visible, "return to Earth") and ok
+	ok = require(app.earth_group.visible and not app.radiation_title.visible and not app.atmosphere_exhibit.visible and not app.exhibit_note.visible and not app.emp_context.visible, "return to Earth") and ok
 	if ok:
 		print("PASS: desktop startup, camera limits, content, chapter playback, visual presets, quality, documentary camera, title and atmosphere scenes")
 	quit(0 if ok else 1)
