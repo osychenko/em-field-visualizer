@@ -44,6 +44,13 @@ func apply_preset(preset: String, light: Vector3) -> void:
 	distance = HOME_DISTANCE
 	update_pose()
 
+func set_authored_pose(pose: Vector3) -> void:
+	# Presentation-only yaw, pitch and dimensionless camera distance.
+	yaw = pose.x
+	pitch = clampf(pose.y, -1.35, 1.35)
+	distance = clampf(pose.z, 2.0, 9.0)
+	update_pose()
+
 func update_pose() -> void:
 	position = distance * Vector3(cos(pitch) * sin(yaw), sin(pitch), cos(pitch) * cos(yaw))
 	look_at(Vector3.ZERO, Vector3.UP)

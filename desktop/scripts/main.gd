@@ -5,11 +5,19 @@ const OrbitCamera = preload("res://scripts/orbit_camera.gd")
 const PlanetShader = preload("res://shaders/planet.gdshader")
 const RimShader = preload("res://shaders/atmosphere.gdshader")
 const StarShader = preload("res://shaders/stars.gdshader")
+const Director = preload("res://scripts/documentary_director.gd")
 const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
 const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
 const CLOUD_PATH := "res://assets/earth/earth_cloudy.jpg"
 
 var playback = Playback.new()
+var director = Director.new()
+var cinematic: bool = true
+var cinematic_toggle: CheckButton
+var caption_label: Label
+var story_timeline: HSlider
+var story_time_label: Label
+var rim_material: ShaderMaterial
 var camera: OrbitCamera
 var planet: MeshInstance3D
 var atmosphere: MeshInstance3D
@@ -34,7 +42,7 @@ var fps_label: Label
 var fps_elapsed: float = 0.0
 
 func _ready() -> void:
-	if not playback.load_content():
+	if not playback.load_content() or playback.chapters.size() != Director.TRACKS.size():
 		push_error("Cannot load documentary content")
 		get_tree().quit(1)
 		return
@@ -66,7 +74,7 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 21B · planetary environment"
+	subtitle.text = "Interactive scientific documentary · Phase 21C · guided planetary tour"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -110,6 +118,18 @@ func build_ui() -> void:
 	rim.button_pressed = true
 	rim.toggled.connect(func(value: bool): atmosphere.visible = value)
 	panel.add_child(rim)
+	var glow := HSlider.new()
+	glow.min_value = 0.0
+	glow.max_value = 2.0
+	glow.step = 0.05
+	glow.value = 1.15
+	var glow_label := Label.new()
+	glow_label.text = "Atmospheric glow (visual)"
+	panel.add_child(glow_label)
+	glow.value_changed.connect(func(value: float):
+		rim_material.set_shader_parameter("glow_strength", value)
+	)
+	panel.add_child(glow)
 	var clouds := CheckButton.new()
 	clouds.text = "Cloud illustration"
 	clouds.button_pressed = true
@@ -128,6 +148,11 @@ func build_ui() -> void:
 	camera_heading.text = "CAMERA PRESETS"
 	camera_heading.modulate = Color("#83c9e8")
 	panel.add_child(camera_heading)
+	cinematic_toggle = CheckButton.new()
+	cinematic_toggle.text = "Follow documentary camera"
+	cinematic_toggle.button_pressed = true
+	cinematic_toggle.toggled.connect(set_cinematic)
+	panel.add_child(cinematic_toggle)
 	var presets := GridContainer.new()
 	presets.columns = 2
 	panel.add_child(presets)
@@ -136,11 +161,17 @@ func build_ui() -> void:
 		var button := Button.new()
 		button.text = preset_id
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(func(): camera.apply_preset(preset_id, SUN_DIRECTION))
+		button.pressed.connect(func():
+			set_cinematic(false)
+			camera.apply_preset(preset_id, SUN_DIRECTION)
+		)
 		presets.add_child(button)
 	var reset := Button.new()
 	reset.text = "Reset camera"
-	reset.pressed.connect(func(): camera.reset_view())
+	reset.pressed.connect(func():
+		set_cinematic(false)
+		camera.reset_view()
+	)
 	panel.add_child(reset)
 	var help := Label.new()
 	help.text = "Drag in the 3D view to orbit. Scroll to zoom."
@@ -154,8 +185,17 @@ func build_ui() -> void:
 	fps_label = Label.new()
 	fps_label.text = "FPS: —"
 	panel.add_child(fps_label)
+	caption_label = Label.new()
+	caption_label.add_theme_font_size_override("font_size", 18)
+	caption_label.modulate = Color("#a5d9fa")
+	caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layout.add_child(caption_label)
 	var controls := HBoxContainer.new()
 	layout.add_child(controls)
+	var beginning := Button.new()
+	beginning.text = "Restart tour"
+	beginning.pressed.connect(func(): select_chapter(0))
+	controls.add_child(beginning)
 	var back := Button.new()
 	back.text = "Previous"
 	back.pressed.connect(func(): select_chapter(playback.index - 1))
@@ -188,6 +228,16 @@ func build_ui() -> void:
 	layout.add_child(timeline)
 	time_label = Label.new()
 	layout.add_child(time_label)
+	story_timeline = HSlider.new()
+	story_timeline.step = 0.05
+	story_timeline.max_value = playback.total_duration()
+	story_timeline.value_changed.connect(func(value: float):
+		playback.seek_story(value)
+		refresh()
+	)
+	layout.add_child(story_timeline)
+	story_time_label = Label.new()
+	layout.add_child(story_time_label)
 
 func build_world() -> void:
 	var viewport := SubViewport.new()
@@ -211,8 +261,8 @@ func build_world() -> void:
 	planet_material = planet.material_override as ShaderMaterial
 	planet_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
 	load_geography()
-	atmosphere = make_sphere(1.035, RimShader)
-	var rim_material := atmosphere.material_override as ShaderMaterial
+	atmosphere = make_sphere(1.065, RimShader)
+	rim_material = atmosphere.material_override as ShaderMaterial
 	rim_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
 	world.add_child(atmosphere)
 	camera = OrbitCamera.new()
@@ -274,16 +324,25 @@ func set_stars(value: bool) -> void:
 func set_quality(divisor: int) -> void:
 	viewport_container.stretch_shrink = clampi(divisor, 1, 2)
 
+func set_cinematic(value: bool) -> void:
+	cinematic = value
+	cinematic_toggle.set_pressed_no_signal(value)
+	if value and ready_ok:
+		refresh()
+
 func on_view_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			dragging = event.pressed
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			set_cinematic(false)
 			camera.zoom(0.9)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			set_cinematic(false)
 			camera.zoom(1.1)
 	elif event is InputEventMouseMotion and dragging:
 		if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			set_cinematic(false)
 			camera.orbit(event.relative)
 		else:
 			dragging = false
@@ -310,6 +369,12 @@ func refresh() -> void:
 		timeline.set_block_signals(false)
 		last_index = playback.index
 	timeline.set_value_no_signal(playback.position)
+	story_timeline.set_value_no_signal(playback.elapsed())
+	story_time_label.text = "Complete tour  ·  %.1f / %.1f s" % [playback.elapsed(), playback.total_duration()]
+	var fraction := playback.position / playback.duration()
+	caption_label.text = director.caption(playback.index, fraction)
+	if cinematic:
+		camera.set_authored_pose(director.pose(playback.index, fraction))
 	play_button.text = "Pause" if playback.playing else "Play"
 	time_label.text = "Chapter %d / %d  ·  %.1f / %.1f s documentary time" % [playback.index + 1, playback.chapters.size(), playback.position, playback.duration()]
 
