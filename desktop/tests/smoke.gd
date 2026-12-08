@@ -10,14 +10,29 @@ func require(condition: bool, message: String) -> bool:
 	return condition
 
 func run() -> void:
+	# A broken scene script must not leave the headless process running.
+	var watchdog := create_timer(15.0)
+	watchdog.timeout.connect(func():
+		push_error("FAIL: smoke test timed out")
+		quit(1)
+	)
+	var main_script := load("res://scripts/main.gd") as GDScript
+	if not require(main_script != null and main_script.can_instantiate(), "main script compiles"):
+		quit(1)
+		return
 	var scene := load("res://scenes/main.tscn") as PackedScene
 	if scene == null:
 		quit(1)
 		return
 	var app = scene.instantiate()
+	if not require(app != null and app.get_script() == main_script, "scene has valid main script"):
+		if app != null:
+			app.free()
+		quit(1)
+		return
 	root.add_child(app)
 	await process_frame
-	if not require(app.ready_ok, "startup"):
+	if not require(app.get("ready_ok") == true, "startup"):
 		quit(1)
 		return
 	var ok := true

@@ -82,7 +82,9 @@ godot --headless --path desktop --editor --import
 godot --headless --path desktop --script res://tests/smoke.gd
 ```
 
-The smoke test checks startup, chapter content, orbit limits/reset and
+The smoke test first checks that the main script compiles and can be instantiated.
+A watchdog exits with status 1 if a runtime failure stalls the test.
+It checks startup, chapter content, orbit limits/reset and
 playback transitions, view presets, layer state, render scale, global seek,
 continuous camera tracks, captions and manual camera override. Headless checks do not establish graphical fidelity
 or hardware rendering performance. For visual acceptance, run F5 locally,
