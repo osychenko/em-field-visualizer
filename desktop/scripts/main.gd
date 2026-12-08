@@ -4,6 +4,10 @@ const Playback = preload("res://scripts/playback.gd")
 const OrbitCamera = preload("res://scripts/orbit_camera.gd")
 const PlanetShader = preload("res://shaders/planet.gdshader")
 const RimShader = preload("res://shaders/atmosphere.gdshader")
+const StarShader = preload("res://shaders/stars.gdshader")
+const SUN_DIRECTION := Vector3(-0.65, 0.55, 0.8)
+const CLEAR_PATH := "res://assets/earth/earth_clear.jpg"
+const CLOUD_PATH := "res://assets/earth/earth_cloudy.jpg"
 
 var playback = Playback.new()
 var camera: OrbitCamera
@@ -20,6 +24,14 @@ var play_button: Button
 var last_index: int = -1
 var ready_ok: bool = false
 var dragging: bool = false
+var planet_material: ShaderMaterial
+var sky_material: ShaderMaterial
+var using_geography: bool = false
+var clouds_visible: bool = true
+var stars_visible: bool = true
+var texture_label: Label
+var fps_label: Label
+var fps_elapsed: float = 0.0
 
 func _ready() -> void:
 	if not playback.load_content():
@@ -54,7 +66,7 @@ func build_ui() -> void:
 	heading.modulate = Color("#a5d9fa")
 	layout.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Interactive scientific documentary · Phase 21A · schematic foundation"
+	subtitle.text = "Interactive scientific documentary · Phase 21B · planetary environment"
 	layout.add_child(subtitle)
 	var content := HBoxContainer.new()
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -68,10 +80,15 @@ func build_ui() -> void:
 	content.add_child(viewport_container)
 	viewport_container.gui_input.connect(on_view_input)
 	viewport_container.mouse_exited.connect(func(): dragging = false)
+	var sidebar := ScrollContainer.new()
+	sidebar.custom_minimum_size.x = 350
+	sidebar.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	content.add_child(sidebar)
 	var panel := VBoxContainer.new()
 	panel.custom_minimum_size.x = 320
-	panel.add_theme_constant_override("separation", 12)
-	content.add_child(panel)
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_constant_override("separation", 9)
+	sidebar.add_child(panel)
 	kind_label = Label.new()
 	kind_label.modulate = Color("#83c9e8")
 	panel.add_child(kind_label)
@@ -93,6 +110,34 @@ func build_ui() -> void:
 	rim.button_pressed = true
 	rim.toggled.connect(func(value: bool): atmosphere.visible = value)
 	panel.add_child(rim)
+	var clouds := CheckButton.new()
+	clouds.text = "Cloud illustration"
+	clouds.button_pressed = true
+	clouds.toggled.connect(set_clouds)
+	panel.add_child(clouds)
+	var stars := CheckButton.new()
+	stars.text = "Star background"
+	stars.button_pressed = true
+	stars.toggled.connect(set_stars)
+	panel.add_child(stars)
+	texture_label = Label.new()
+	texture_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texture_label.modulate = Color("#91a4bc")
+	panel.add_child(texture_label)
+	var camera_heading := Label.new()
+	camera_heading.text = "CAMERA PRESETS"
+	camera_heading.modulate = Color("#83c9e8")
+	panel.add_child(camera_heading)
+	var presets := GridContainer.new()
+	presets.columns = 2
+	panel.add_child(presets)
+	for preset in ["Day side", "Night side", "Terminator", "Polar"]:
+		var preset_id: String = preset
+		var button := Button.new()
+		button.text = preset_id
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(func(): camera.apply_preset(preset_id, SUN_DIRECTION))
+		presets.add_child(button)
 	var reset := Button.new()
 	reset.text = "Reset camera"
 	reset.pressed.connect(func(): camera.reset_view())
@@ -101,6 +146,14 @@ func build_ui() -> void:
 	help.text = "Drag in the 3D view to orbit. Scroll to zoom."
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	panel.add_child(help)
+	var quality := OptionButton.new()
+	quality.add_item("Full resolution", 1)
+	quality.add_item("Half resolution", 2)
+	quality.item_selected.connect(func(index: int): set_quality(quality.get_item_id(index)))
+	panel.add_child(quality)
+	fps_label = Label.new()
+	fps_label.text = "FPS: —"
+	panel.add_child(fps_label)
 	var controls := HBoxContainer.new()
 	layout.add_child(controls)
 	var back := Button.new()
@@ -145,13 +198,22 @@ func build_world() -> void:
 	viewport.add_child(world)
 	var environment := WorldEnvironment.new()
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#080e1a")
+	var sky := Sky.new()
+	sky_material = ShaderMaterial.new()
+	sky_material.shader = StarShader
+	sky.sky_material = sky_material
+	env.sky = sky
+	env.background_mode = Environment.BG_SKY
 	environment.environment = env
 	world.add_child(environment)
 	planet = make_sphere(1.0, PlanetShader)
 	world.add_child(planet)
+	planet_material = planet.material_override as ShaderMaterial
+	planet_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
+	load_geography()
 	atmosphere = make_sphere(1.035, RimShader)
+	var rim_material := atmosphere.material_override as ShaderMaterial
+	rim_material.set_shader_parameter("sun_direction", SUN_DIRECTION)
 	world.add_child(atmosphere)
 	camera = OrbitCamera.new()
 	camera.fov = 43.0
@@ -164,14 +226,53 @@ func make_sphere(radius: float, shader: Shader) -> MeshInstance3D:
 	var mesh := SphereMesh.new()
 	mesh.radius = radius
 	mesh.height = 2.0 * radius
-	mesh.radial_segments = 64
-	mesh.rings = 32
+	mesh.radial_segments = 96
+	mesh.rings = 48
 	var material := ShaderMaterial.new()
 	material.shader = shader
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
 	return instance
+
+func load_texture(path: String) -> Texture2D:
+	# Import on editor launch; raw-file fallback also permits local CLI runs.
+	if ResourceLoader.exists(path, "Texture2D"):
+		return ResourceLoader.load(path, "Texture2D") as Texture2D
+	if FileAccess.file_exists(path):
+		var image := Image.load_from_file(path)
+		if image != null and not image.is_empty():
+			image.generate_mipmaps()
+			return ImageTexture.create_from_image(image)
+	return null
+
+func load_geography() -> void:
+	var clear := load_texture(CLEAR_PATH)
+	var cloudy := load_texture(CLOUD_PATH)
+	using_geography = clear != null and cloudy != null
+	if using_geography:
+		using_geography = clear.get_width() == 2048 and clear.get_height() == 1024 and cloudy.get_width() == 2048 and cloudy.get_height() == 1024
+	if using_geography:
+		planet_material.set_shader_parameter("surface_clear", clear)
+		planet_material.set_shader_parameter("surface_cloudy", cloudy)
+		texture_label.text = "Surface: NASA/GSFC SVS · Blue Marble composite. Clouds are a fixed artistic snapshot."
+	else:
+		texture_label.text = "Surface: procedural illustration. See desktop/README.md to install the optional NASA textures."
+	planet_material.set_shader_parameter("use_geography", using_geography)
+	set_clouds(clouds_visible)
+
+func set_clouds(value: bool) -> void:
+	clouds_visible = value
+	if planet_material != null:
+		planet_material.set_shader_parameter("show_clouds", value)
+
+func set_stars(value: bool) -> void:
+	stars_visible = value
+	if sky_material != null:
+		sky_material.set_shader_parameter("show_stars", value)
+
+func set_quality(divisor: int) -> void:
+	viewport_container.stretch_shrink = clampi(divisor, 1, 2)
 
 func on_view_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -213,6 +314,12 @@ func refresh() -> void:
 	time_label.text = "Chapter %d / %d  ·  %.1f / %.1f s documentary time" % [playback.index + 1, playback.chapters.size(), playback.position, playback.duration()]
 
 func _process(delta: float) -> void:
-	if ready_ok and playback.playing:
+	if not ready_ok:
+		return
+	if playback.playing:
 		playback.tick(delta)
 		refresh()
+	fps_elapsed += delta
+	if fps_elapsed >= 0.5:
+		fps_label.text = "FPS: %d" % Engine.get_frames_per_second()
+		fps_elapsed = 0.0

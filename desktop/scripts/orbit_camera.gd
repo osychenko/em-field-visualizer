@@ -25,6 +25,25 @@ func reset_view() -> void:
 	distance = HOME_DISTANCE
 	update_pose()
 
+func apply_preset(preset: String, light: Vector3) -> void:
+	var direction := light.normalized()
+	match preset:
+		"Day side":
+			pass
+		"Night side":
+			direction = -direction
+		"Terminator":
+			direction = Vector3(direction.z, 0.0, -direction.x).normalized()
+		"Polar":
+			direction = Vector3(0.10, 0.96, 0.25).normalized()
+		_:
+			reset_view()
+			return
+	yaw = atan2(direction.x, direction.z)
+	pitch = clampf(asin(direction.y), -1.35, 1.35)
+	distance = HOME_DISTANCE
+	update_pose()
+
 func update_pose() -> void:
 	position = distance * Vector3(cos(pitch) * sin(yaw), sin(pitch), cos(pitch) * cos(yaw))
 	look_at(Vector3.ZERO, Vector3.UP)
