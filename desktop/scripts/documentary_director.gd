@@ -7,14 +7,16 @@ const TRACKS := [
 	[Vector3(0.95, 0.35, 3.6), Vector3(1.45, 0.15, 2.9)],
 	[Vector3(1.45, 0.15, 2.9), Vector3(2.05, 0.40, 4.5)],
 	[Vector3(2.05, 0.40, 4.5), Vector3(0.20, 0.10, 2.7)],
-	[Vector3(0.0, 0.03, 4.3), Vector3(0.28, 0.12, 4.3)]
+	[Vector3(0.0, 0.03, 4.3), Vector3(0.28, 0.12, 4.3)],
+	[Vector3(0.0, 0.03, 4.6), Vector3(0.14, 0.08, 4.6)]
 ]
 const CAPTIONS := [
 	["A planetary perspective", "A thin luminous atmosphere"],
 	["Changing the viewing scale", "A closer view is not a microscopic simulation"],
 	["Observe, explain, distinguish", "Illustrations are not measurements"],
 	["From the planetary view to a compressed diagram", "Atmospheric structure, not an interaction map"],
-	["A photon and an electron", "Scattered photon and recoil electron"]
+	["A photon and an electron", "Scattered photon and recoil electron"],
+	["Magnetic fields have direction", "Motion parallel and across a field"]
 ]
 
 func pose(index: int, fraction: float) -> Vector3:

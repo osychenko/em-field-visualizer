@@ -1,4 +1,4 @@
-# Earth / Radiation / Fields — Phase 22C
+# Earth / Radiation / Fields — Phase 23A.1
 
 An independent Godot 4.3+ desktop foundation. Use the standard (non-.NET)
 Godot editor. Compatibility renderer is selected; no Python, npm, Blender,
@@ -75,7 +75,7 @@ verification in the Compatibility renderer.
 ## Phase 22C — Streamlined documentary and microscopic laboratory
 
 The former energetic-event and invisible-radiation title chapters have
-been removed from the live story. The five chapters now run for 68
+been removed from the live story. Phase 22C's five chapters ran for 68
 presentation seconds: 12, 10, 10, 24 and 12 seconds respectively.
 
 The atmosphere chapter retains the globe dissolve and compressed
@@ -113,6 +113,22 @@ References for the broad scientific explanation:
 These sources support the broad environmental and resilience context.
 E1/E2/E3 terminology also follows DOE's public EMP resilience overview.
 
+## Phase 23A.1 — Magnetic-field classroom exhibit
+
+Select **Magnetic fields — direction and charged motion**. The sixth
+chapter introduces a standalone 3D compass illustration and two fixed
+teaching cards for motion parallel and transverse to a magnetic field.
+The three stages follow the documentary clock and can be inspected with
+orbit, zoom, pause and seeking. The scene uses no numerical field
+strength, energy, particle trajectory, physical time or geomagnetic
+calculation; no state is transferred from the Compton exhibit. Its
+duration is 15 presentation seconds, bringing the tour to 83 seconds.
+
+The standard classroom distinction is that a magnetic force is zero
+for motion parallel to the field, and when acting it is perpendicular
+to the velocity and does no work. The compass and arrows are symbols,
+not a measured field or force.
+
 ## Test
 
 From the repository root:
@@ -133,8 +149,8 @@ chapters, scrub playback, and verify play/pause and end-of-story behavior.
 
 ## Scope
 
-Three introductory chapters share a planetary scene; the other two use
-an atmospheric diagram and an independent 3D laboratory. The optional
+Three introductory chapters share a planetary scene; subsequent chapters use
+an atmospheric diagram and separate classroom exhibits. The optional
 NASA imagery is a historical composite; the fallback is not geographic data.
 The atmospheric rim is not to scale. The timeline is authored documentary time. There is no physical
 source, field solver, exposure map, interaction calculation or predictive
