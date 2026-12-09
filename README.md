@@ -58,3 +58,5 @@ Phase 17 adds [synthetic optical measurement uncertainty](docs/optical_uncertain
 Phase 18 adds a [Scientific experiments dashboard mode](docs/scientific_dashboard.md) for precomputed educational reports.
 
 Phase 19 adds a [fixed numerical optical cavity](docs/optical_cavity.md) with calculated temporal evolution and animated analytical comparison.
+
+Phase 20 adds [historical natural geomagnetic observations](docs/natural_observations.md) alongside the globe.
